@@ -7,7 +7,7 @@
   "compatibility_date": "2025-09-01",
   "assets": { "directory": "./public", "binding": "ASSETS" },
   "d1_databases": [
-    { "binding": "DB", "database_name": "kreator" }
+    { "binding": "DB", "database_name": "kreator", "database_id": "3b635063-0900-48ee-a89d-6000b2a4efe5" }
   ],
   "triggers": { "crons": ["17 3 * * *"] },
   "observability": { "enabled": true }
