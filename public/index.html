@@ -410,8 +410,10 @@ const TH = {
     item: '<svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="22" cy="47" rx="12" ry="9" fill="currentColor" stroke="rgba(27,22,64,.35)" stroke-width="2" transform="rotate(-20 22 47)"/><rect x="30" y="9" width="5" height="38" fill="currentColor"/><path d="M33 9l18 7v11l-18-7z" fill="currentColor"/></svg>'
   }
 };
-for (const [k, t] of Object.entries(TH)) t.img = 'img/' + k + '.webp';
-const heroImg = t => `<img src="${t.img}" alt="" width="800" height="800" decoding="async">`;
+for (const [k, t] of Object.entries(TH)) { t.key = k; t.img = 'img/' + k + '.webp'; }
+const heroImg = t => `<img src="${t.img}" data-k="${t.key}" alt="" width="800" height="800" decoding="async">`;
+/* if an illustration fails to load, fall back to the drawn version */
+document.addEventListener('error', e => { const i = e.target; if (i && i.tagName === 'IMG' && i.dataset.k && TH[i.dataset.k]) { const d = document.createElement('div'); d.innerHTML = TH[i.dataset.k].hero; if (d.firstElementChild) i.replaceWith(d.firstElementChild); } }, true);
 const GROUPS = [
   {label: 'Za predškolce · 2–6 godina', keys: ['svemir', 'dino', 'more', 'cirkus']},
   {label: 'Za školarce · 7–10 godina', keys: ['fudbal', 'detektiv', 'robot', 'koncert']}
