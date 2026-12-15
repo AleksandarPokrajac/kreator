@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kreator · pozivnice za dečji rođendan koje se igraju</title>
+<meta name="description" content="Napravi interaktivnu pozivnicu za dečji rođendan. Gosti odigraju kratku igru, otključaju detalje žurke i potvrde dolazak. Ti sve vidiš na jednoj tabli.">
+<meta property="og:title" content="Pozivnica za rođendan">
+<meta property="og:description" content="Otvori pozivnicu, odigraj kratku igru i potvrdi dolazak.">
+<meta property="og:image" content="https://aleksandarpokrajac.github.io/kreator/og.png">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#ffd23f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Ccircle cx='11' cy='12' r='7' fill='%23ff4f6d'/%3E%3Cpath d='M24 4l8 14H16z' fill='%232f9bff'/%3E%3Crect x='15' y='20' width='12' height='12' rx='3' fill='%231b1640'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141226);--ink:light-dark(#1b1640,#f4f2ff);--mut:light-dark(#5d5878,#b9b4d6);--card:light-dark(#f5f3ff,#1f1c38);--line:light-dark(#e2ddf6,#34305a);--sun:light-dark(#ffd23f,#f0bd1a);--coral:#ff4f6d;--sky:#2f9bff;--deep:#1b1640}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Baloo 2',Nunito,sans-serif;line-height:1.05;margin:0}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,32px)}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--sun);color:var(--deep)}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding-top:14px;padding-bottom:10px}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none;color:inherit;font:800 28px/1 'Baloo 2',sans-serif}
+.logo svg{width:34px;height:34px}
+.beta{font-size:13px;font-weight:800;background:var(--deep);color:#fff;border-radius:999px;padding:2px 10px}
+.top nav{display:flex;gap:6px;margin-inline-start:auto;flex-wrap:wrap}
+.top nav a{min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border-radius:999px;color:var(--deep);text-decoration:none;font-weight:800}
+.top nav a:hover{background:rgba(27,22,64,.08)}
+.band{background:var(--sun);color:var(--deep);padding:8px 0 28px}
+.band h1{font-size:clamp(32px,5vw,50px);max-width:20ch}
+.band p{margin:10px 0 0;max-width:62ch;font-size:17px}
+</style>
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="logo" href="./" aria-label="Kreator, početna">
+      <svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="11" cy="12" r="7" fill="#ff4f6d"/><path d="M24 4l8 14H16z" fill="#2f9bff"/><rect x="15" y="20" width="12" height="12" rx="3" fill="#1b1640" transform="rotate(12 21 26)"/></svg>
+      Kreator
+    </a>
+    <span class="beta">Beta · besplatno</span>
+    <nav aria-label="Glavna navigacija">
+      <a href="./#napravi">Napravi</a>
+      <a href="./#moje" id="navMine" hidden>Moje pozivnice</a>
+      <a href="./#privatnost">Privatnost</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:28px;align-items:start;padding-top:28px;padding-bottom:40px}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border-radius:24px;padding:clamp(16px,3vw,24px)}
+.card>h2{font-size:26px;margin-bottom:12px}
+.themes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:22px}
+@media(max-width:560px){.themes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.th{background:var(--tb);color:var(--ti);border:3px solid transparent;border-radius:18px;padding:8px 8px 10px;font-weight:800;font-size:14px;display:flex;flex-direction:column;gap:4px;text-align:start;min-height:44px}
+.th svg{width:100%;height:auto;display:block}
+.th[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 3px var(--sun)}
+.flds{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.flds .w{grid-column:1/-1}
+.fl label{display:block;font-weight:800;font-size:14px;margin-bottom:6px}
+.fl input,.fl textarea{width:100%;min-height:48px;border:2px solid var(--line);border-radius:14px;padding:10px 14px;background:var(--bg);font-size:16px}
+.fl input[aria-invalid=true]{border-color:var(--coral)}
+.fl textarea{resize:vertical}
+.fl small{color:var(--mut);font-size:13px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.b{min-height:48px;border-radius:999px;border:2px solid var(--ink);background:transparent;padding:0 20px;font-weight:800;display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink)}
+.b.main{background:var(--coral);border-color:var(--coral);color:#fff}
+.b.dark{background:var(--deep);border-color:var(--deep);color:#fff}
+.b.sm{min-height:40px;padding:0 14px;font-size:14px}
+.formerr{color:var(--coral);font-weight:800;margin:12px 0 0}
+.done{margin-top:20px;border:3px solid var(--coral);border-radius:22px;padding:18px;display:grid;gap:14px}
+.done h3{font-size:26px}
+.lk{display:grid;gap:8px}
+.lk b{font-size:15px}
+.lk input{width:100%;min-height:48px;border:2px solid var(--line);border-radius:14px;padding:0 14px;background:var(--bg);font-size:15px}
+.lk p{margin:0;color:var(--mut);font-size:14px}
+.lk .acts{margin-top:0}
+.secret{background:light-dark(#fff4d1,#2b2440);border-radius:16px;padding:14px}
+.pv{position:sticky;top:16px}
+.pv>h2{font-size:22px;margin-bottom:4px}
+.pv>p{margin:0 0 12px;color:var(--mut);font-size:14px}
+.sample{font-size:13px;color:var(--mut);margin:0 0 14px}
+.editbar{background:var(--deep);color:#fff;border-radius:16px;padding:12px 16px;margin-bottom:16px;font-weight:700}
+.sec{padding:8px 0 40px}
+.sec h2{font-size:clamp(26px,4vw,36px);margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip-a{min-height:56px;border-radius:16px;background:var(--tb);color:var(--ti);padding:8px 16px;text-decoration:none;font-size:14px;display:grid;align-content:center}
+.chip-a b{font-size:17px}
+.priv{background:var(--card);border-radius:24px;padding:clamp(16px,3vw,28px);max-width:820px}
+.priv p{margin:0 0 10px;max-width:70ch}
+</style>
+<main id="v-home" hidden>
+  <section class="band" id="napravi"><div class="wrap">
+    <h1>Pozivnice za dečji rođendan koje se igraju</h1>
+    <p>Izaberi temu, upiši detalje i pošalji link na Viber ili WhatsApp. Gosti odigraju kratku igru, otključaju pozivnicu i potvrde dolazak. Ti sve odgovore vidiš na jednoj tabli.</p>
+  </div></section>
+  <div class="wrap grid">
+    <section class="card" aria-labelledby="h-f">
+      <div class="editbar" id="editbar" hidden>Menjaš postojeću pozivnicu. Gosti će odmah videti izmene.</div>
+      <h2 id="h-f">Tema i detalji</h2>
+      <p class="sample" id="sampleNote">Polja su popunjena primerom. Promeni ih po svom.</p>
+      <div class="themes" id="themes" role="group" aria-label="Tema pozivnice"></div>
+      <div class="flds">
+        <div class="fl"><label for="f-kid">Ime slavljenika</label><input id="f-kid" maxlength="24" autocomplete="off"></div>
+        <div class="fl"><label for="f-age">Puni godina</label><input id="f-age" type="number" min="1" max="18" inputmode="numeric"></div>
+        <div class="fl"><label for="f-date">Datum</label><input id="f-date" type="date"></div>
+        <div class="fl"><label for="f-from">Početak</label><input id="f-from" type="time"></div>
+        <div class="fl"><label for="f-to">Kraj</label><input id="f-to" type="time"></div>
+        <div class="fl"><label for="f-place">Mesto</label><input id="f-place" maxlength="60"></div>
+        <div class="fl w"><label for="f-addr">Adresa</label><input id="f-addr" maxlength="120"></div>
+        <div class="fl w"><label for="f-msg">Poruka gostima</label><textarea id="f-msg" rows="3" maxlength="200"></textarea><small id="msgLeft"></small></div>
+        <div class="fl"><label for="f-deadline">Potvrda do</label><input id="f-deadline" type="date"></div>
+        <div class="fl"><label for="f-phone">Telefon roditelja</label><input id="f-phone" type="tel" maxlength="30"></div>
+        <div class="fl"><label for="f-inv">Broj pozvane dece</label><input id="f-inv" type="number" min="0" max="200" inputmode="numeric"></div>
+      </div>
+      <p class="formerr" id="formErr" role="alert" hidden></p>
+      <div class="acts" id="formActs">
+        <button class="b main" id="save" type="button">Napravi pozivnicu</button>
+        <button class="b" id="reset" type="button">Počni ispočetka</button>
+        <a class="b" id="cancelEdit" href="#" hidden>Nazad na tablu</a>
+      </div>
+      <div class="done" id="done" hidden>
+        <h3>Pozivnica je spremna!</h3>
+        <div class="lk">
+          <b>Link za goste</b>
+          <label class="sr" for="gLink">Link za goste</label>
+          <input id="gLink" readonly>
+          <div class="acts">
+            <button class="b dark sm" type="button" data-copy="gLink">Kopiraj link</button>
+            <a class="b sm" id="gWa" href="#" target="_blank" rel="noopener">Pošalji na WhatsApp</a>
+            <a class="b sm" id="gOpen" href="#" target="_blank" rel="noopener">Pogledaj kao gost</a>
+          </div>
+          <p>Za Viber grupu: kopiraj link i nalepi ga u poruku.</p>
+        </div>
+        <div class="lk secret">
+          <b>Tvoj tajni link za tablu</b>
+          <label class="sr" for="aLink">Tajni link za tablu</label>
+          <input id="aLink" readonly>
+          <div class="acts">
+            <button class="b dark sm" type="button" data-copy="aLink">Kopiraj</button>
+            <a class="b sm" id="aWa" href="#" target="_blank" rel="noopener">Pošalji sebi na WhatsApp</a>
+            <a class="b main sm" id="aOpen" href="#">Otvori tablu</a>
+          </div>
+          <p>Samo preko ovog linka vidiš odgovore i menjaš pozivnicu. Ne šalji ga gostima. Na ovom uređaju ga čuvamo i u „Moje pozivnice“.</p>
+        </div>
+        <button class="b sm" type="button" id="another">Napravi još jednu pozivnicu</button>
+      </div>
+    </section>
+    <aside class="pv" aria-labelledby="h-pv">
+      <h2 id="h-pv">Pregled uživo</h2>
+      <p>Probaj ceo tok kao gost: otvori, odigraj, potvrdi.</p>
+      <div class="phone"><div class="inv" id="prev"></div></div>
+    </aside>
+  </div>
+  <section class="wrap sec" id="moje" hidden>
+    <h2>Moje pozivnice</h2>
+    <div class="chips" id="chips"></div>
+  </section>
+  <section class="wrap sec" id="privatnost">
+    <div class="priv">
+      <h2>Privatnost i podaci</h2>
+      <p>Kreator čuva samo ono što upišeš u pozivnicu (ime slavljenika, detalje žurke i kontakt telefon) i odgovore gostiju (ime deteta, broj odraslih u pratnji i poruku). Ne tražimo nalog ni email.</p>
+      <p>Gosti vide samo detalje žurke. Odgovore vidi i pozivnicu menja samo onaj ko ima tajni link za tablu. Domaćin može da obriše pozivnicu i sve odgovore odmah, sa table.</p>
+      <p>Sve se automatski briše 30 dana posle žurke. Ako dete ima alergiju, u poruku upiši samo ono što domaćin treba da zna.</p>
+      <p>Pitanja i zahtevi za brisanje: aleksandarpokrajac@gmail.com</p>
+    </div>
+  </section>
+</main>
+
+<style>
+.phone{width:min(100%,380px);height:700px;margin:0 auto;border:10px solid var(--deep);border-radius:36px;overflow:hidden;background:var(--deep);box-shadow:0 18px 40px rgba(27,22,64,.25)}
+.inv{--tb:#2a1d6e;--ti:#fff;--ta:#ffd23f;background:var(--tb);color:var(--ti);height:100%;overflow-y:auto;overflow-x:hidden;position:relative;scrollbar-width:thin}
+.st{padding:20px;display:flex;flex-direction:column;gap:12px;min-height:100%;position:relative}
+.cover{justify-content:center;text-align:center}
+.hero svg{width:100%;height:auto;display:block;max-height:250px}
+.hero.sm svg{max-height:130px}
+.hero .rk,.hero .dn,.hero .fs{animation:bob 2.4s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+@keyframes bob{from{transform:translateY(0)}to{transform:translateY(-6px)}}
+.lbl{margin:0;font-weight:800;font-size:14px;opacity:.85}
+.big{font-size:clamp(34px,9vw,44px)}
+.mid{font-size:24px}
+.tag{margin:0;font-size:17px}
+.hint,.small{margin:0;font-size:14px;opacity:.85}
+.btn{background:var(--ta);color:#1b1640;border:0;border-radius:999px;min-height:54px;font:800 18px Nunito,sans-serif;padding:0 24px;width:100%;display:grid;place-items:center;text-decoration:none}
+.lnk{background:none;border:0;color:inherit;text-decoration:underline;min-height:44px;font-weight:700;opacity:.85}
+.pr{display:flex;align-items:center;gap:10px}
+.prog{flex:1;height:14px;border-radius:9px;background:rgba(255,255,255,.22);overflow:hidden}
+.fill{height:100%;width:0;background:var(--ta);border-radius:9px;transition:width .3s}
+.cnt{font-size:18px;min-width:3ch}
+.arena{position:relative;height:360px;border-radius:22px;background:rgba(255,255,255,.1);overflow:hidden;touch-action:manipulation;flex:none}
+.it{position:absolute;top:-80px;width:66px;height:66px;margin-left:-33px;padding:0;border:0;background:none;animation-timing-function:linear;animation-fill-mode:forwards;-webkit-tap-highlight-color:transparent}
+.it svg{width:100%;height:100%;display:block;transition:transform .25s,opacity .25s;animation:wob 1.6s ease-in-out infinite alternate}
+.it.hit{animation-play-state:paused}.it.hit svg{animation:none;transform:scale(1.7);opacity:0}
+@keyframes wob{from{transform:translateX(-6px) rotate(-8deg)}to{transform:translateX(6px) rotate(8deg)}}
+@keyframes rise{from{top:100%}to{top:-80px}}
+@keyframes fall{from{top:-80px}to{top:100%}}
+.rows{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;background:rgba(255,255,255,.12);border-radius:16px;padding:12px}
+.row svg{width:26px;height:26px}
+.row b{display:block;font-size:17px}
+.row span{display:block;font-size:14px;opacity:.9}
+.row a{color:inherit;font-weight:800;font-size:14px}
+.msg{margin:0;font-size:17px;background:rgba(255,255,255,.12);border-radius:16px;padding:12px;white-space:pre-line}
+.rsvp{display:grid;gap:10px;margin-top:6px}
+.rsvp label,.rsvp .lb{font-weight:800;font-size:14px;display:grid;gap:6px}
+.rsvp input,.rsvp textarea{background:#fff;color:#1b1640;border:2px solid transparent;border-radius:14px;min-height:48px;padding:10px 14px;width:100%;font-size:16px}
+.rsvp input[aria-invalid=true]{border-color:var(--ta)}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.seg button{min-height:48px;border-radius:14px;border:0;background:rgba(255,255,255,.16);color:inherit;font-weight:800;font-size:15px}
+.seg button[aria-pressed=true]{background:var(--ta);color:#1b1640}
+.step{display:flex;align-items:center;gap:10px}
+.step button{width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:inherit;font-size:24px;font-weight:800}
+.step output{font:800 24px 'Baloo 2',sans-serif;min-width:2ch;text-align:center}
+.err{margin:0;font-weight:800;color:var(--ta)}
+.fin{justify-content:center;text-align:center;overflow:hidden}
+.conf{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.conf i{position:absolute;top:-16px;width:9px;height:15px;border-radius:2px;animation:cf 2.6s ease-in forwards}
+@keyframes cf{to{transform:translateY(900px) rotate(600deg)}}
+body.g{background:var(--gbg,#2a1d6e)}
+body.g .top,body.g .foot{display:none}
+.gshell{max-width:480px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column}
+.gshell .inv{height:auto;flex:1;overflow:visible}
+.gshell .st{min-height:calc(100dvh - 56px)}
+.made{background:rgba(0,0,0,.18);color:#fff;text-align:center;font-size:14px;padding:16px;min-height:56px}
+.made a{color:#fff;font-weight:800}
+.state{padding:60px 24px;text-align:center;display:grid;gap:14px;justify-items:center}
+.state p{margin:0;max-width:40ch}
+</style>
+<main id="v-guest" hidden>
+  <div class="gshell">
+    <div class="inv" id="guest"><div class="state"><h2 class="mid">Otvaram pozivnicu…</h2></div></div>
+    <p class="made">Pozivnica napravljena u Kreatoru · <a href="./">Napravi svoju besplatno</a></p>
+  </div>
+</main>
+
+<style>
+.bwrap{padding-top:28px;padding-bottom:48px;display:grid;gap:20px}
+.bhead{background:var(--tb);color:var(--ti);border-radius:28px;padding:clamp(16px,3vw,28px);display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:20px;align-items:center}
+@media(max-width:600px){.bhead{grid-template-columns:minmax(0,1fr)}.bhead .hero{max-width:200px}}
+.bhead h2{font-size:clamp(30px,5vw,44px)}
+.bhead p{margin:6px 0 0;font-size:17px}
+.bhead .acts .b{border-color:currentColor;color:inherit}
+.bhead .acts .b.main{background:#fff;border-color:#fff;color:#1b1640}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tile{background:var(--card);border-radius:20px;padding:14px 16px}
+.tile b{display:block;font:800 clamp(36px,6vw,52px)/1 'Baloo 2',sans-serif}
+.tile span{font-weight:700;color:var(--mut);font-size:14px}
+.c-da{color:var(--sky)}.c-mo{color:light-dark(#b98a00,#ffd23f)}.c-ne{color:var(--coral)}.c-ce{color:var(--mut)}
+.bar{display:flex;height:30px;border-radius:12px;overflow:hidden;background:var(--card)}
+.bar div{height:100%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#1b1640;white-space:nowrap;overflow:hidden}
+.s-da{background:var(--sky)}.s-mo{background:#ffd23f}.s-ne{background:var(--coral)}.s-ce{background:light-dark(#d9d4ee,#3a3660)}
+.resp{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.resp li{background:var(--card);border-radius:18px;padding:12px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center}
+.resp .who{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.resp .who b{font-size:17px}
+.resp p{margin:0;grid-column:1/-1;color:var(--mut);font-size:15px}
+.resp .meta{display:flex;align-items:center;gap:8px;color:var(--mut);font-size:13px}
+.resp .rm{background:none;border:0;color:var(--mut);text-decoration:underline;min-height:40px;font-size:13px}
+.resp .rm[data-armed]{color:var(--coral);font-weight:800}
+.chip{font-size:13px;font-weight:800;border-radius:999px;padding:2px 10px;color:#1b1640}
+.bsec h3{font-size:24px;margin-bottom:10px}
+.bnote{margin:0;font-size:14px;color:var(--mut)}
+.danger{border-top:2px solid var(--line);padding-top:18px}
+.danger .b{border-color:var(--coral);color:var(--coral)}
+.danger .b[data-armed]{background:var(--coral);color:#fff}
+</style>
+<main id="v-board" hidden>
+  <section class="band"><div class="wrap">
+    <h1>Tabla odgovora</h1>
+    <p>Odgovori stižu čim gost pošalje potvrdu. Tabla se sama osvežava na pola minuta.</p>
+  </div></section>
+  <div class="wrap bwrap" id="board"><p class="bnote">Učitavam…</p></div>
+</main>
+
+<style>
+.foot{border-top:2px solid var(--line);padding:18px 0 28px;color:var(--mut);font-size:14px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--deep);color:#fff;border-radius:14px;padding:12px 18px;font-weight:700;max-width:calc(100% - 32px);z-index:9}
+</style>
+<footer class="foot"><div class="wrap">Kreator · interaktivne pozivnice za dečje rođendane · beta</div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script>
+{
+const API = 'https://gizvnatgvwquddfdmsit.supabase.co/rest/v1/rpc/';
+const KEY = 'sb_publishable_-ygPMOcE07Oq5_4koqweGg_xsFaVLiD';
+const BASE = location.origin + location.pathname;
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const GOAL = 8;
+
+const TH = {
+  svemir: {
+    name: 'Svemirska žurka', tag: 'Poleti sa nama među zvezde', bg: '#2a1d6e', ink: '#ffffff', acc: '#ffd23f',
+    goal: 'Skupi 8 zvezdica da raketa poleti', unit: 'zvezdica', dir: 'fall',
+    hero: '<svg viewBox="0 0 240 180" aria-hidden="true"><g fill="#fff" opacity=".85"><circle cx="20" cy="30" r="2"/><circle cx="62" cy="14" r="1.6"/><circle cx="214" cy="124" r="2"/><circle cx="36" cy="142" r="1.6"/><circle cx="196" cy="16" r="1.6"/><circle cx="88" cy="164" r="2"/><circle cx="160" cy="150" r="1.4"/></g><circle cx="190" cy="60" r="26" fill="#ff8fab"/><circle cx="181" cy="51" r="6" fill="#ff6f96"/><circle cx="198" cy="70" r="4" fill="#ff6f96"/><ellipse cx="190" cy="60" rx="42" ry="10" fill="none" stroke="#ffd23f" stroke-width="4" transform="rotate(-18 190 60)"/><circle cx="44" cy="74" r="12" fill="#5cc8ff"/><g class="rk"><path d="M120 18c22 20 26 62 20 100h-40c-6-38-2-80 20-100z" fill="#fff"/><circle cx="120" cy="66" r="12" fill="#5cc8ff" stroke="#2a1d6e" stroke-width="5"/><path d="M100 92l-18 30 20-6zM140 92l18 30-20-6z" fill="#ff4f6d"/><path d="M106 118q14 48 28 0z" fill="#ffd23f"/><path d="M112 118q8 26 16 0z" fill="#ff8a3d"/></g></svg>',
+    item: '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4l8 18 20 2-15 13 5 20-18-11-18 11 5-20L4 24l20-2z" fill="#ffd23f" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>'
+  },
+  dino: {
+    name: 'Dino dolina', tag: 'Avantura među dinosaurusima', bg: '#1f8a5b', ink: '#ffffff', acc: '#ffb238',
+    goal: 'Nahrani dina: skupi 8 listića', unit: 'listić', dir: 'fall',
+    hero: '<svg viewBox="0 0 240 180" aria-hidden="true"><circle cx="204" cy="34" r="18" fill="#ffd23f"/><path d="M0 150q60-30 120 0t120 0v30H0z" fill="#17704a"/><path d="M26 152q4-40-8-62M34 152q10-30 30-40M214 152q-2-30 14-46" stroke="#7fd36b" stroke-width="6" fill="none" stroke-linecap="round"/><g class="dn"><path d="M62 118q-36 6-52-22q24 22 56 12z" fill="#ff8a3d"/><ellipse cx="104" cy="112" rx="46" ry="30" fill="#ff8a3d"/><ellipse cx="108" cy="122" rx="30" ry="14" fill="#ffc48a"/><path d="M132 98q10-36 26-50l18 8q-10 20-26 58z" fill="#ff8a3d"/><ellipse cx="172" cy="50" rx="24" ry="17" fill="#ff8a3d"/><circle cx="178" cy="45" r="4" fill="#1b1640"/><path d="M176 58q8 4 16-2" stroke="#1b1640" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M70 92l8-14 8 12zM88 84l9-15 8 13zM108 82l9-14 8 14zM128 86l8-13 7 14z" fill="#ffd23f"/><rect x="80" y="130" width="16" height="26" rx="7" fill="#e8742a"/><rect x="114" y="130" width="16" height="26" rx="7" fill="#e8742a"/></g></svg>',
+    item: '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4C54 16 56 42 32 60C8 42 10 16 32 4z" fill="#8be06b" stroke="#145c36" stroke-width="3"/><path d="M32 12v44M32 30l-9-7M32 40l9-7" stroke="#145c36" stroke-width="3" stroke-linecap="round"/></svg>'
+  },
+  more: {
+    name: 'Morska družina', tag: 'Zaroni u podvodnu žurku', bg: '#0a6f96', ink: '#ffffff', acc: '#ff8a5c',
+    goal: 'Pukni 8 mehurića da otvoriš školjku', unit: 'mehurić', dir: 'rise',
+    hero: '<svg viewBox="0 0 240 180" aria-hidden="true"><g fill="none" stroke="#bfefff" stroke-width="3" opacity=".85"><circle cx="40" cy="40" r="10"/><circle cx="58" cy="18" r="6"/><circle cx="196" cy="34" r="8"/><circle cx="210" cy="70" r="5"/></g><path d="M20 180q-10-40 6-70t-2-60" stroke="#3ccf91" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M220 180q12-36-4-64t4-44" stroke="#3ccf91" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M0 166q120-24 240 0v14H0z" fill="#f2d398"/><g class="fs"><path d="M66 96l-30-24v48z" fill="#ff7f50"/><ellipse cx="116" cy="96" rx="54" ry="36" fill="#ff7f50"/><path d="M100 62q16-18 34 2z" fill="#ff5a36"/><path d="M96 98q10-14 0-28M112 106q12-18 0-40" stroke="#ffb199" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="146" cy="86" r="10" fill="#fff"/><circle cx="149" cy="86" r="5" fill="#1b1640"/><path d="M160 106q-8 6-16 2" stroke="#1b1640" stroke-width="3" fill="none" stroke-linecap="round"/></g></svg>',
+    item: '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="rgba(255,255,255,.22)" stroke="#fff" stroke-width="3"/><path d="M18 26q4-10 14-12" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/></svg>'
+  },
+  cirkus: {
+    name: 'Mali cirkus', tag: 'Dame i gospodo, počinje predstava', bg: '#d7263d', ink: '#ffffff', acc: '#ffd23f',
+    goal: 'Uhvati 8 balona pre nego što odlete', unit: 'balon', dir: 'rise', colors: ['#ffd23f', '#5cc8ff', '#ffffff', '#ff9ec0', '#8be06b'],
+    hero: '<svg viewBox="0 0 240 180" aria-hidden="true"><path d="M120 10v22" stroke="#1b1640" stroke-width="3"/><path d="M121 10l22 7-22 7z" fill="#ffd23f"/><path d="M120 30L200 86H40z" fill="#fff"/><path d="M120 30L72 86h24zM120 30l24 56h24z" fill="#ff6b81"/><rect x="48" y="86" width="144" height="70" fill="#fff"/><path d="M48 86h24v70H48zM96 86h24v70H96zM144 86h24v70h-24z" fill="#ff6b81"/><path d="M104 156v-36q16-16 32 0v36z" fill="#1b1640"/><path d="M36 86h168" stroke="#ffd23f" stroke-width="8" stroke-linecap="round"/><path d="M0 158h240v22H0z" fill="#a8172b"/><ellipse cx="24" cy="50" rx="12" ry="15" fill="#5cc8ff"/><path d="M24 65q-4 20 2 40" stroke="#fff" stroke-width="2" fill="none"/><ellipse cx="216" cy="44" rx="12" ry="15" fill="#ffd23f"/><path d="M216 59q4 20-2 40" stroke="#fff" stroke-width="2" fill="none"/></svg>',
+    item: '<svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="26" rx="20" ry="24" fill="currentColor" stroke="rgba(27,22,64,.35)" stroke-width="2"/><path d="M28 50h8l-4 6z" fill="currentColor"/><path d="M32 56q-6 4 0 8" stroke="#fff" stroke-width="2" fill="none"/><ellipse cx="24" cy="16" rx="5" ry="8" fill="#fff" opacity=".55"/></svg>'
+  }
+};
+
+const IC = {
+  cal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+  clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>'
+};
+
+/* ---------- api ---------- */
+const ERR = {
+  ime_slavljenika: 'Upiši ime slavljenika.', datum: 'Proveri datum žurke.',
+  previse_zahteva: 'Previše novih pozivnica sa ove mreže. Pokušaj ponovo za sat vremena.',
+  nije_pronadjeno: 'Pozivnica nije pronađena.', zurka_prosla: 'Žurka je već prošla, odgovori su zatvoreni.',
+  ime_gosta: 'Upiši ime deteta.', odgovor: 'Izaberi odgovor.', previse_odgovora: 'Pozivnica je dostigla najveći broj odgovora.'
+};
+const msgOf = e => ERR[e && e.message] || 'Veza nije uspela. Proveri internet i pokušaj ponovo.';
+const rpc = async (fn, body) => {
+  const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 15000);
+  try {
+    const r = await fetch(API + fn, {method: 'POST', headers: {apikey: KEY, 'Content-Type': 'application/json'}, body: JSON.stringify(body), signal: ctl.signal});
+    const j = await r.json().catch(() => null);
+    if (!r.ok) throw new Error((j && j.message) || 'http');
+    return j;
+  } finally { clearTimeout(t); }
+};
+
+/* ---------- dates ---------- */
+const pad = n => String(n).padStart(2, '0');
+const iso = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+const D = s => { if (!s || !/^\d{4}-\d{2}-\d{2}/.test(s)) return null; const [y, m, d] = s.slice(0, 10).split('-').map(Number); return new Date(y, m - 1, d); };
+const fmt = (s, o) => { const d = D(s); if (!d) return ''; try { return new Intl.DateTimeFormat('sr-Latn-RS', o).format(d); } catch (e) { return d.toLocaleDateString(); } };
+const fmtDate = s => fmt(s, {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'}) || 'Datum uskoro';
+const fmtShort = s => fmt(s, {day: 'numeric', month: 'long'}) || 'što pre';
+const dani = n => n + ' ' + (n % 10 === 1 && n % 100 !== 11 ? 'dan' : 'dana');
+const left = s => {
+  const d = D(s); if (!d) return '';
+  const t = new Date(); t.setHours(0, 0, 0, 0);
+  const n = Math.round((d - t) / 864e5);
+  if (n > 0) return 'Još ' + dani(n);
+  if (n === 0) return 'Žurka je danas!';
+  return 'Žurka je prošla';
+};
+const ago = ts => {
+  const m = Math.max(0, Math.round((Date.now() - new Date(ts).getTime()) / 6e4));
+  if (!isFinite(m)) return '';
+  if (m < 1) return 'upravo';
+  if (m < 60) return 'pre ' + m + ' min';
+  const h = Math.round(m / 60); if (h < 24) return 'pre ' + h + ' h';
+  return 'pre ' + dani(Math.round(h / 24));
+};
+const sample = () => {
+  const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + 21);
+  while (d.getDay() !== 6) d.setDate(d.getDate() + 1);
+  const dl = new Date(d); dl.setDate(dl.getDate() - 6);
+  return {theme: 'svemir', kid: 'Luka', age: 6, date: iso(d), from: '17:00', to: '19:30', place: 'Igraonica Zvezdica', addr: 'Bulevar oslobođenja 10, Novi Sad', msg: 'Dođi da zajedno poletimo među zvezde! Biće torte, igara i jedno veliko iznenađenje.', deadline: iso(dl), phone: '064 123 4567', inv: 15};
+};
+
+/* ---------- ui helpers ---------- */
+let tt = null;
+const toast = m => { const t = $('#toast'); t.textContent = m; t.hidden = false; clearTimeout(tt); tt = setTimeout(() => { t.hidden = true; }, 3200); };
+const copy = async (text, input) => {
+  try { await navigator.clipboard.writeText(text); toast('Kopirano.'); }
+  catch (e) { if (input) { input.focus(); input.select(); } toast('Označi link i kopiraj ga ručno.'); }
+};
+const gLinkOf = slug => BASE + '?p=' + slug;
+const aLinkOf = tok => BASE + '#a=' + tok;
+const waText = p => `${p.kid} slavi ${p.age}. rođendan! Otvori pozivnicu, odigraj igru i potvrdi dolazak:`;
+
+/* ---------- my invitations (this device) ---------- */
+const MK = 'kreator.moje';
+const mine = () => { try { const a = JSON.parse(localStorage.getItem(MK)); return Array.isArray(a) ? a : []; } catch (e) { return []; } };
+const saveMine = a => { try { localStorage.setItem(MK, JSON.stringify(a.slice(0, 30))); } catch (e) {} };
+const rememberMine = (tok, p) => { const a = mine().filter(x => x.token !== tok); a.unshift({token: tok, slug: p.slug, kid: p.kid, age: p.age, date: p.date, theme: p.theme}); saveMine(a); };
+const forgetMine = tok => saveMine(mine().filter(x => x.token !== tok));
+const renderMine = () => {
+  const a = mine().filter(x => x && /^[a-f0-9]{48}$/.test(x.token || ''));
+  $('#moje').hidden = !a.length; $('#navMine').hidden = !a.length;
+  $('#chips').innerHTML = a.map(x => { const t = TH[x.theme] || TH.svemir; return `<a class="chip-a" href="#a=${esc(x.token)}" style="--tb:${t.bg};--ti:${t.ink}"><b>${esc(x.kid)}, ${esc(x.age)}</b>${esc(fmtShort(x.date))}</a>`; }).join('');
+};
+
+/* ---------- the invitation ---------- */
+const mountInvite = (el, p, mode, onTheme) => {
+  if (el._stop) el._stop();
+  const t = TH[p.theme] || TH.svemir;
+  el.style.setProperty('--tb', t.bg); el.style.setProperty('--ti', t.ink); el.style.setProperty('--ta', t.acc);
+  if (onTheme) onTheme(t);
+  let stopGame = null, last = null;
+  const kid = esc(p.kid || 'Slavljenik'), age = esc(p.age || '');
+  const V = {
+    cover: () => `<div class="st cover"><div class="hero">${t.hero}</div><p class="lbl">Pozivnica za rođendan</p><h2 class="big">${kid} puni ${age}!</h2><p class="tag">${esc(t.tag)}</p><button class="btn" type="button" data-go>Otvori pozivnicu</button><p class="hint">Prvo kratka igra, pa detalji žurke.</p></div>`,
+    game: () => `<div class="st"><p class="lbl">Igra</p><h3 class="mid">${esc(t.goal)}</h3><div class="pr"><div class="prog"><div class="fill"></div></div><b class="cnt">0/${GOAL}</b></div><div class="arena" aria-label="Polje za igru. Tapni predmete."></div><button class="lnk" type="button" data-skip>Preskoči igru</button></div>`,
+    info: () => `<div class="st"><div class="hero sm">${t.hero}</div><p class="lbl">Otključano!</p><h2 class="big">${kid} slavi ${age}. rođendan</h2>
+      <div class="rows">
+        <div class="row">${IC.cal}<div><b>${esc(fmtDate(p.date))}</b><span>${esc(left(p.date))}</span></div></div>
+        ${p.from ? `<div class="row">${IC.clock}<div><b>${esc(p.from)}${p.to ? '–' + esc(p.to) : ''}</b></div></div>` : ''}
+        <div class="row">${IC.pin}<div><b>${esc(p.place || 'Mesto uskoro')}</b>${p.addr ? `<span>${esc(p.addr)}</span><a href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(p.addr)}" target="_blank" rel="noopener">Otvori mapu</a>` : ''}</div></div>
+      </div>
+      ${p.msg ? `<p class="msg">${esc(p.msg)}</p>` : ''}
+      <form class="rsvp" novalidate>
+        <h3 class="mid">Dolazite?</h3>
+        ${p.deadline ? `<p class="small">Molimo potvrdite do ${esc(fmtShort(p.deadline))}.</p>` : ''}
+        <label>Ime deteta<input name="guest" maxlength="40" autocomplete="off"></label>
+        <div class="lb">Odgovor<div class="seg" role="group" aria-label="Odgovor"><button type="button" data-s="da" aria-pressed="true">Dolazimo</button><button type="button" data-s="mozda" aria-pressed="false">Možda</button><button type="button" data-s="ne" aria-pressed="false">Ne možemo</button></div></div>
+        <div class="lb ad">Odraslih u pratnji<div class="step"><button type="button" data-d="-1" aria-label="Jedan odrasli manje">−</button><output>1</output><button type="button" data-d="1" aria-label="Jedan odrasli više">+</button></div></div>
+        <label>Poruka (npr. alergije)<textarea name="note" rows="2" maxlength="200"></textarea></label>
+        <p class="err" role="alert" hidden></p>
+        <button class="btn">Pošalji odgovor</button>
+        ${mode === 'preview' ? '<p class="small">U pregledu se odgovor ne čuva.</p>' : ''}
+        ${p.phone ? `<p class="small">Pitanja: ${esc(p.phone)}</p>` : ''}
+      </form></div>`,
+    fin: () => `<div class="st fin"><div class="conf"></div><div class="hero">${t.hero}</div><h2 class="big">${last.status === 'ne' ? 'Šteta' : 'Hvala'}, ${esc(last.guest)}!</h2><p class="tag">${last.status === 'da' ? `Vidimo se ${esc(fmtDate(p.date))}${p.from ? ' u ' + esc(p.from) : ''}.` : last.status === 'mozda' ? 'Javite nam čim budete znali.' : `${kid} vam šalje veliki pozdrav.`}</p><button class="btn" type="button" data-again>Promeni odgovor</button></div>`
+  };
+  const B = {
+    cover: () => { el.querySelector('[data-go]').addEventListener('click', () => show('game')); },
+    game: () => {
+      const ar = el.querySelector('.arena'), fill = el.querySelector('.fill'), cnt = el.querySelector('.cnt');
+      let got = 0, live = true, iv = null;
+      const stop = () => { live = false; clearInterval(iv); };
+      const hit = b => {
+        if (!live || b.classList.contains('hit')) return;
+        b.classList.add('hit'); got++;
+        fill.style.width = (got / GOAL * 100) + '%'; cnt.textContent = got + '/' + GOAL;
+        setTimeout(() => b.remove(), 300);
+        if (got >= GOAL) { stop(); setTimeout(() => show('info'), 650); }
+      };
+      const spawn = () => {
+        if (!live || !ar.isConnected) { stop(); return; }
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'it'; b.setAttribute('aria-label', t.unit); b.innerHTML = t.item;
+        b.style.left = (12 + Math.random() * 76) + '%';
+        if (t.colors) b.style.color = t.colors[Math.floor(Math.random() * t.colors.length)];
+        if (RM) { b.style.top = (6 + Math.random() * 70) + '%'; setTimeout(() => b.remove(), 2600); }
+        else { b.style.animationName = t.dir; b.style.animationDuration = (3.4 + Math.random() * 1.8) + 's'; b.addEventListener('animationend', e => { if (e.target === b) b.remove(); }); }
+        b.addEventListener('pointerdown', e => { e.preventDefault(); hit(b); });
+        b.addEventListener('click', () => hit(b));
+        ar.appendChild(b);
+      };
+      iv = setInterval(spawn, 700); spawn();
+      stopGame = stop;
+      el.querySelector('[data-skip]').addEventListener('click', () => show('info'));
+    },
+    info: () => {
+      const f = el.querySelector('form'), out = f.querySelector('output'), ad = f.querySelector('.ad'), er = f.querySelector('.err');
+      let status = 'da', adults = 1;
+      f.querySelectorAll('[data-s]').forEach(b => b.addEventListener('click', () => {
+        status = b.dataset.s;
+        f.querySelectorAll('[data-s]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+        ad.hidden = status === 'ne';
+      }));
+      f.querySelectorAll('[data-d]').forEach(b => b.addEventListener('click', () => { adults = Math.max(0, Math.min(6, adults + Number(b.dataset.d))); out.textContent = adults; }));
+      f.addEventListener('submit', async e => {
+        e.preventDefault();
+        const inp = f.querySelector('[name=guest]'), guest = inp.value.trim();
+        if (!guest) { inp.setAttribute('aria-invalid', 'true'); er.textContent = 'Upiši ime deteta.'; er.hidden = false; inp.focus(); return; }
+        const r = {guest: guest.slice(0, 40), status, adults: status === 'ne' ? 0 : adults, note: f.querySelector('[name=note]').value.trim().slice(0, 200)};
+        const btn = f.querySelector('.btn'); btn.disabled = true; btn.textContent = 'Šaljem…'; er.hidden = true;
+        if (mode === 'guest') {
+          try { await rpc('submit_rsvp', {p_slug: p.slug, p_guest: r.guest, p_status: r.status, p_adults: r.adults, p_note: r.note}); }
+          catch (x) { er.textContent = msgOf(x); er.hidden = false; btn.disabled = false; btn.textContent = 'Pošalji odgovor'; return; }
+        }
+        last = r; show('fin');
+      });
+    },
+    fin: () => {
+      el.querySelector('[data-again]').addEventListener('click', () => show('info'));
+      if (RM) return;
+      const cols = ['#ffd23f', '#ff4f6d', '#5cc8ff', '#ffffff', '#8be06b'];
+      el.querySelector('.conf').innerHTML = Array.from({length: 44}, (_, i) => `<i style="left:${(Math.random() * 100).toFixed(1)}%;background:${cols[i % cols.length]};animation-delay:${(Math.random() * .8).toFixed(2)}s;animation-duration:${(2 + Math.random() * 1.6).toFixed(2)}s"></i>`).join('');
+    }
+  };
+  const show = s => {
+    if (stopGame) { stopGame(); stopGame = null; }
+    el.innerHTML = V[s](); B[s]();
+    if (mode === 'guest') window.scrollTo({top: 0}); else el.scrollTop = 0;
+  };
+  el._stop = () => { if (stopGame) { stopGame(); stopGame = null; } };
+  show('cover');
+};
+
+/* ---------- builder ---------- */
+const S = {theme: 'svemir', editTok: null, editSlug: null, view: null, boardTok: null, boardTimer: null, data: null};
+const F = ['kid', 'age', 'date', 'from', 'to', 'place', 'addr', 'msg', 'deadline', 'phone', 'inv'];
+const readForm = () => {
+  const o = {theme: S.theme};
+  for (const k of F) o[k] = $('#f-' + k).value.trim();
+  o.age = Math.max(1, Math.min(18, parseInt(o.age, 10) || 1));
+  o.inv = Math.max(0, Math.min(200, parseInt(o.inv, 10) || 0));
+  return o;
+};
+const msgLeft = () => { $('#msgLeft').textContent = 'Još ' + (200 - $('#f-msg').value.length) + ' znakova'; };
+const setTheme = k => { S.theme = TH[k] ? k : 'svemir'; $$('.th').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.t === S.theme))); };
+const fillForm = p => { for (const k of F) $('#f-' + k).value = p[k] ?? ''; setTheme(p.theme); msgLeft(); };
+$('#themes').innerHTML = Object.entries(TH).map(([k, t]) => `<button type="button" class="th" data-t="${k}" aria-pressed="false" style="--tb:${t.bg};--ti:${t.ink}">${t.hero}<span>${esc(t.name)}</span></button>`).join('');
+let pt = null;
+const updatePreview = () => { clearTimeout(pt); pt = setTimeout(() => mountInvite($('#prev'), readForm(), 'preview'), 120); };
+$$('.th').forEach(b => b.addEventListener('click', () => { setTheme(b.dataset.t); updatePreview(); }));
+F.forEach(k => $('#f-' + k).addEventListener('input', () => { if (k === 'msg') msgLeft(); $('#f-' + k).removeAttribute('aria-invalid'); updatePreview(); }));
+const formError = m => { const e = $('#formErr'); e.textContent = m; e.hidden = !m; };
+const validate = p => {
+  if (!p.kid) { $('#f-kid').setAttribute('aria-invalid', 'true'); $('#f-kid').focus(); return 'Upiši ime slavljenika.'; }
+  const d = D(p.date), t = new Date(); t.setHours(0, 0, 0, 0);
+  if (!d) { $('#f-date').setAttribute('aria-invalid', 'true'); $('#f-date').focus(); return 'Izaberi datum žurke.'; }
+  if (d < t - 864e5 || d > t.getTime() + 400 * 864e5) { $('#f-date').setAttribute('aria-invalid', 'true'); $('#f-date').focus(); return 'Datum žurke treba da bude u narednih godinu dana.'; }
+  if (p.deadline && D(p.deadline) > d) { $('#f-deadline').setAttribute('aria-invalid', 'true'); return 'Rok za potvrdu treba da bude pre žurke.'; }
+  return '';
+};
+const showDone = (slug, tok, p) => {
+  const g = gLinkOf(slug), a = aLinkOf(tok);
+  $('#gLink').value = g; $('#aLink').value = a;
+  $('#gWa').href = 'https://wa.me/?text=' + encodeURIComponent(waText(p) + ' ' + g);
+  $('#aWa').href = 'https://wa.me/?text=' + encodeURIComponent('Moj tajni link za tablu pozivnice (' + p.kid + '): ' + a);
+  $('#gOpen').href = g; $('#aOpen').href = '#a=' + tok;
+  $('#done').hidden = false; $('#formActs').hidden = true;
+  $('#done').scrollIntoView({behavior: RM ? 'auto' : 'smooth', block: 'start'});
+};
+$$('[data-copy]').forEach(b => b.addEventListener('click', () => { const i = $('#' + b.dataset.copy); copy(i.value, i); }));
+$('#save').addEventListener('click', async () => {
+  const p = readForm(); formError('');
+  const v = validate(p); if (v) { formError(v); return; }
+  const btn = $('#save'); btn.disabled = true; const label = btn.textContent; btn.textContent = 'Čuvam…';
+  try {
+    if (S.editTok) {
+      await rpc('update_party', {p_token: S.editTok, p});
+      rememberMine(S.editTok, {...p, slug: S.editSlug});
+      toast('Izmene su sačuvane.');
+      const tok = S.editTok; S.editTok = null;
+      location.hash = 'a=' + tok;
+    } else {
+      const r = await rpc('create_party', {p});
+      rememberMine(r.token, {...p, slug: r.slug}); renderMine();
+      showDone(r.slug, r.token, p);
+    }
+  } catch (e) { formError(msgOf(e)); }
+  btn.disabled = false; btn.textContent = label;
+});
+$('#reset').addEventListener('click', () => { fillForm(sample()); formError(''); $('#sampleNote').hidden = false; updatePreview(); });
+$('#another').addEventListener('click', () => { fillForm(sample()); $('#done').hidden = true; $('#formActs').hidden = false; $('#sampleNote').hidden = false; updatePreview(); $('#napravi').scrollIntoView(); });
+$('#f-kid').addEventListener('focus', () => { $('#sampleNote').hidden = true; }, {once: true});
+
+const enterHome = () => {
+  const editing = !!S.editTok;
+  $('#editbar').hidden = !editing; $('#cancelEdit').hidden = !editing;
+  $('#reset').hidden = editing; $('#sampleNote').hidden = editing;
+  $('#save').textContent = editing ? 'Sačuvaj izmene' : 'Napravi pozivnicu';
+  if (editing) $('#cancelEdit').href = '#a=' + S.editTok;
+  $('#done').hidden = true; $('#formActs').hidden = false;
+  renderMine(); updatePreview();
+};
+
+/* ---------- guest ---------- */
+const enterGuest = async slug => {
+  const g = $('#guest');
+  document.body.classList.add('g');
+  if (!/^[a-z0-9]{6,12}$/.test(slug)) { g.innerHTML = notFound(); return; }
+  try {
+    const p = await rpc('get_party', {p_slug: slug});
+    if (!p) { g.innerHTML = notFound(); return; }
+    document.title = 'Pozivnica: ' + p.kid + ' puni ' + p.age;
+    mountInvite(g, p, 'guest', t => { document.body.style.setProperty('--gbg', t.bg); $('meta[name=theme-color]').setAttribute('content', t.bg); });
+  } catch (e) {
+    g.innerHTML = `<div class="state"><h2 class="mid">Pozivnica se nije učitala</h2><p>${esc(msgOf(e))}</p><button class="btn" type="button" id="retry">Pokušaj ponovo</button></div>`;
+    $('#retry').addEventListener('click', () => enterGuest(slug));
+  }
+};
+const notFound = () => '<div class="state"><h2 class="mid">Pozivnica nije pronađena</h2><p>Možda je link nepotpun ili je pozivnica istekla. Zamoli domaćina da ti ga pošalje ponovo.</p><a class="btn" href="./">Napravi svoju pozivnicu</a></div>';
+
+/* ---------- board ---------- */
+const renderBoard = () => {
+  const B = $('#board'), d = S.data;
+  if (!d) return;
+  const p = d.party, list = d.rsvps || [];
+  const t = TH[p.theme] || TH.svemir;
+  const yes = list.filter(r => r.status === 'da'), may = list.filter(r => r.status === 'mozda'), no = list.filter(r => r.status === 'ne');
+  const adults = yes.reduce((s, r) => s + (Number(r.adults) || 0), 0);
+  const wait = Math.max(0, (Number(p.inv) || 0) - list.length);
+  const tot = Math.max(1, yes.length + may.length + no.length + wait);
+  const seg = (n, c, l) => n ? `<div class="${c}" style="width:${(n / tot * 100).toFixed(2)}%" title="${l}: ${n}">${n / tot > .12 ? l + ' ' + n : n}</div>` : '';
+  const lab = {da: 'Dolazi', mozda: 'Možda', ne: 'Ne dolazi'}, cls = {da: 's-da', mozda: 's-mo', ne: 's-ne'};
+  const g = gLinkOf(p.slug);
+  B.innerHTML = `
+    <section class="bhead" style="--tb:${t.bg};--ti:${t.ink}">
+      <div class="hero">${t.hero}</div>
+      <div>
+        <p class="lbl">${esc(t.name)}</p>
+        <h2>${esc(p.kid)} · ${esc(p.age)}. rođendan</h2>
+        <p>${esc(fmtDate(p.date))}${p.from ? ', ' + esc(p.from) + (p.to ? '–' + esc(p.to) : '') : ''}${p.place ? ' · ' + esc(p.place) : ''}</p>
+        <p><b>${esc(left(p.date))}</b>${p.deadline ? ' · potvrde do ' + esc(fmtShort(p.deadline)) : ''}</p>
+        <div class="acts">
+          <button class="b main" type="button" id="bCopy">Kopiraj link za goste</button>
+          <a class="b" href="https://wa.me/?text=${encodeURIComponent(waText(p) + ' ' + g)}" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="b" href="${esc(g)}" target="_blank" rel="noopener">Pogledaj kao gost</a>
+          <button class="b" type="button" id="bEdit">Uredi</button>
+        </div>
+      </div>
+    </section>
+    <div class="stats">
+      <div class="tile"><b class="c-da">${yes.length}</b><span>dece dolazi</span></div>
+      <div class="tile"><b class="c-da">${adults}</b><span>odraslih u pratnji</span></div>
+      <div class="tile"><b class="c-mo">${may.length}</b><span>možda</span></div>
+      <div class="tile"><b class="c-ne">${no.length}</b><span>ne dolazi</span></div>
+      <div class="tile"><b class="c-ce">${wait}</b><span>čeka odgovor</span></div>
+    </div>
+    <div class="bar" role="img" aria-label="Dolazi ${yes.length}, možda ${may.length}, ne dolazi ${no.length}, čeka ${wait}">${seg(yes.length, 's-da', 'Dolazi')}${seg(may.length, 's-mo', 'Možda')}${seg(no.length, 's-ne', 'Ne')}${seg(wait, 's-ce', 'Čeka')}</div>
+    <section class="bsec">
+      <h3>Odgovori (${list.length})</h3>
+      ${list.length ? `<ul class="resp">${list.map((r, i) => {
+        const a = r.status !== 'ne' && Number(r.adults);
+        return `<li><div class="who"><b>${esc(r.guest)}</b><span class="chip ${cls[r.status] || 's-ce'}">${lab[r.status] || '?'}</span></div><div class="meta"><time>${esc(ago(r.at))}</time><button class="rm" type="button" data-i="${i}">Ukloni</button></div>${a || r.note ? `<p>${a ? '+' + esc(r.adults) + ' odr.' : ''}${a && r.note ? ' · ' : ''}${esc(r.note || '')}</p>` : ''}</li>`;
+      }).join('')}</ul>` : '<p class="bnote">Još nema odgovora. Pošalji link gostima.</p>'}
+      <div class="acts">
+        <button class="b dark" type="button" id="cpList">Kopiraj spisak</button>
+        <button class="b" type="button" id="cpRem">Kopiraj podsetnik</button>
+        <button class="b" type="button" id="bRef">Osveži</button>
+      </div>
+    </section>
+    <section class="danger">
+      <button class="b" type="button" id="bDel">Obriši pozivnicu i sve odgovore</button>
+      <p class="bnote" style="margin-top:8px">Pozivnica se i inače sama briše 30 dana posle žurke.</p>
+    </section>`;
+  $('#bCopy').addEventListener('click', () => copy(g));
+  $('#bEdit').addEventListener('click', () => { S.editTok = S.boardTok; S.editSlug = p.slug; fillForm(p); location.hash = 'uredi'; });
+  $('#bRef').addEventListener('click', () => loadBoard(true));
+  $('#cpList').addEventListener('click', () => {
+    const line = r => '- ' + r.guest + (Number(r.adults) ? ' (+' + r.adults + ' odr.)' : '') + (r.note ? ', ' + r.note : '');
+    copy([`${p.kid} (${p.age}) — ${fmtDate(p.date)}${p.from ? ', ' + p.from + (p.to ? '–' + p.to : '') : ''}${p.place ? ', ' + p.place : ''}`,
+      `Dolaze: ${yes.length} dece, ${adults} odraslih`, ...yes.map(line),
+      may.length ? 'Možda: ' + may.map(r => r.guest).join(', ') : '',
+      no.length ? 'Ne dolaze: ' + no.map(r => r.guest).join(', ') : ''].filter(Boolean).join('\n'));
+  });
+  $('#cpRem').addEventListener('click', () => copy(`Podsetnik: ${p.kid} slavi ${p.age}. rođendan, ${fmtDate(p.date)}${p.from ? ' u ' + p.from : ''}${p.place ? ', ' + p.place : ''}.${p.deadline ? ' Molimo potvrdite dolazak do ' + fmtShort(p.deadline) + '.' : ''} ${g}`));
+  $$('#board .rm').forEach(b => b.addEventListener('click', async () => {
+    if (!b.dataset.armed) { b.dataset.armed = '1'; b.textContent = 'Sigurno ukloni?'; setTimeout(() => { if (b.isConnected) { delete b.dataset.armed; b.textContent = 'Ukloni'; } }, 4000); return; }
+    const r = list[Number(b.dataset.i)]; if (!r) return;
+    b.disabled = true;
+    try { await rpc('remove_rsvp', {p_token: S.boardTok, p_guest: r.guest}); toast('Odgovor je uklonjen.'); loadBoard(); }
+    catch (e) { toast(msgOf(e)); b.disabled = false; }
+  }));
+  $('#bDel').addEventListener('click', async e => {
+    const b = e.currentTarget;
+    if (!b.dataset.armed) { b.dataset.armed = '1'; b.textContent = 'Tapni ponovo da obrišeš zauvek'; setTimeout(() => { if (b.isConnected) { delete b.dataset.armed; b.textContent = 'Obriši pozivnicu i sve odgovore'; } }, 5000); return; }
+    b.disabled = true;
+    try { await rpc('delete_party', {p_token: S.boardTok}); forgetMine(S.boardTok); toast('Pozivnica je obrisana.'); location.hash = ''; }
+    catch (x) { toast(msgOf(x)); b.disabled = false; }
+  });
+};
+const loadBoard = async manual => {
+  const tok = S.boardTok;
+  try {
+    const d = await rpc('get_board', {p_token: tok});
+    if (tok !== S.boardTok) return;
+    if (!d) {
+      forgetMine(tok);
+      $('#board').innerHTML = '<div class="state"><h2 class="mid">Tabla nije pronađena</h2><p>Link nije ispravan ili je pozivnica obrisana.</p><a class="b main" href="./">Napravi novu pozivnicu</a></div>';
+      stopBoard(); return;
+    }
+    S.data = d; rememberMine(tok, d.party);
+    if (manual || !$('#board [data-armed]')) renderBoard();
+    if (manual) toast('Osveženo.');
+  } catch (e) {
+    if (!S.data) $('#board').innerHTML = `<div class="state"><h2 class="mid">Tabla se nije učitala</h2><p>${esc(msgOf(e))}</p></div>`;
+    else if (manual) toast(msgOf(e));
+  }
+};
+const stopBoard = () => { clearInterval(S.boardTimer); S.boardTimer = null; };
+const enterBoard = tok => {
+  if (S.boardTok !== tok) { S.data = null; $('#board').innerHTML = '<p class="bnote">Učitavam…</p>'; }
+  S.boardTok = tok; loadBoard();
+  stopBoard(); S.boardTimer = setInterval(() => { if (!document.hidden) loadBoard(); }, 30000);
+};
+
+/* ---------- routing ---------- */
+const show = v => { ['home', 'guest', 'board'].forEach(x => { $('#v-' + x).hidden = x !== v; }); S.view = v; };
+const route = () => {
+  const q = new URLSearchParams(location.search), slug = (q.get('p') || '').toLowerCase().trim();
+  if (slug) { show('guest'); enterGuest(slug); return; }
+  const h = location.hash.slice(1);
+  if ($('#prev')._stop) $('#prev')._stop();
+  if (/^a=[a-f0-9]{48}$/.test(h)) { show('board'); enterBoard(h.slice(2)); window.scrollTo({top: 0}); return; }
+  stopBoard();
+  if (h !== 'uredi') S.editTok = null;
+  show('home'); enterHome();
+  const target = h && h !== 'uredi' && document.getElementById(h);
+  if (target) target.scrollIntoView(); else if (h === 'uredi') window.scrollTo({top: 0});
+};
+addEventListener('hashchange', route);
+fillForm(sample());
+route();
+}
+</script>
+</body>
+</html>
