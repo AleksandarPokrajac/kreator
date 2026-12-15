@@ -2,6 +2,11 @@
 
 Interaktivne pozivnice za dečje rođendane. Domaćin izabere temu i upiše detalje, gosti odigraju kratku igru, otključaju pozivnicu i potvrde dolazak, a domaćin prati odgovore na tabli.
 
+## Teme
+
+- Predškolci (2–6): Svemirska žurka, Dino dolina, Morska družina, Mali cirkus
+- Školarci (7–10): Fudbalski kup, Tajna misija, Robo laboratorija, Muzička zvezda (brža igra)
+
 ## Kako radi
 
 - **Cloudflare Worker** (`src/worker.js`) služi sajt iz `public/` i API na `/api/*`.
