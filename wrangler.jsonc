@@ -2,6 +2,8 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "kreator",
   "main": "src/worker.js",
+  "workers_dev": true,
+  "preview_urls": false,
   "compatibility_date": "2025-09-01",
   "assets": { "directory": "./public", "binding": "ASSETS" },
   "d1_databases": [
