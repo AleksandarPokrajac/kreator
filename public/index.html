@@ -43,6 +43,9 @@ button:disabled{opacity:.6;cursor:wait}
 .band{background:var(--sun);color:var(--deep);padding:8px 0 28px}
 .band h1{font-size:clamp(32px,5vw,50px);max-width:20ch}
 .band p{margin:10px 0 0;max-width:62ch;font-size:17px}
+.steps{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px;padding:0;counter-reset:s}
+.steps li{background:var(--deep);color:#fff;font-weight:800;font-size:17px;border-radius:999px;padding:6px 18px 6px 6px;display:flex;align-items:center;gap:10px}
+.steps li::before{counter-increment:s;content:counter(s);background:var(--coral);color:#fff;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:15px;flex:none}
 </style>
 <header class="top" id="top">
   <div class="wrap">
@@ -108,7 +111,8 @@ button:disabled{opacity:.6;cursor:wait}
 <main id="v-home" hidden>
   <section class="band" id="napravi"><div class="wrap">
     <h1>Pozivnice za dečji rođendan koje se igraju</h1>
-    <p>Osam tema za decu od 2 do 10 godina. Izaberi temu, upiši detalje i pošalji link na Viber ili WhatsApp. Gosti odigraju kratku igru, otključaju pozivnicu i potvrde dolazak. Ti sve odgovore vidiš na jednoj tabli.</p>
+    <ol class="steps" aria-label="Kako da napraviš pozivnicu"><li>Izaberi temu</li><li>Upiši detalje</li><li>Pošalji link na Viber ili WhatsApp</li></ol>
+    <p>Osam tema za decu od 2 do 10 godina. Gosti odigraju kratku igru, otključaju pozivnicu i potvrde dolazak. Ti sve odgovore vidiš na jednoj tabli.</p>
   </div></section>
   <div class="wrap grid">
     <section class="card" aria-labelledby="h-f">
