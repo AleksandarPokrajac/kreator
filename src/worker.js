@@ -50,7 +50,7 @@ const DATE = /^\d{4}-\d{2}-\d{2}$/, TIME = /^([01]\d|2[0-3]):[0-5]\d$/;
 const validDate = s => typeof s === 'string' && DATE.test(s) && !isNaN(Date.parse(s + 'T00:00:00Z')) && new Date(s + 'T00:00:00Z').toISOString().slice(0, 10) === s;
 const today = () => new Date().toISOString().slice(0, 10);
 const addDays = (s, n) => { const d = new Date(s + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
-const THEMES = ['svemir', 'dino', 'more', 'cirkus'];
+const THEMES = ['svemir', 'dino', 'more', 'cirkus', 'fudbal', 'detektiv', 'robot', 'koncert'];
 const STATUSES = ['da', 'mozda', 'ne'];
 const isToken = t => typeof t === 'string' && /^[a-f0-9]{48}$/.test(t);
 const normSlug = s => (typeof s === 'string' ? s.trim().toLowerCase() : '');
