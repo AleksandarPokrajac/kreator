@@ -555,7 +555,7 @@ $('#save').addEventListener('click', async () => {
       await rpc('update_party', {p_token: S.editTok, p});
       rememberMine(S.editTok, {...p, slug: S.editSlug});
       toast('Izmene su sačuvane.');
-      const tok = S.editTok; S.editTok = null;
+      const tok = S.editTok; S.editTok = null; S.data = null; S.boardTok = null;
       location.hash = 'a=' + tok;
     } else {
       const r = await rpc('create_party', {p});
