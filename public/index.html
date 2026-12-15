@@ -74,6 +74,7 @@ button:disabled{opacity:.6;cursor:wait}
 @media(max-width:560px){.themes{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .th{background:var(--tb);color:var(--ti);border:3px solid transparent;border-radius:18px;padding:8px 8px 10px;font-weight:800;font-size:14px;display:flex;flex-direction:column;gap:4px;text-align:start;min-height:44px}
 .th svg{width:100%;height:auto;display:block}
+.th img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:12px}
 .th[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 3px var(--sun)}
 .flds{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
 .flds .w{grid-column:1/-1}
@@ -194,6 +195,8 @@ button:disabled{opacity:.6;cursor:wait}
 .cover{justify-content:center;text-align:center}
 .hero svg{width:100%;height:auto;display:block;max-height:250px}
 .hero.sm svg{max-height:130px}
+.hero img{display:block;width:min(100%,250px);height:auto;aspect-ratio:1;margin:0 auto;animation:bob 3s ease-in-out infinite alternate}
+.hero.sm img{width:130px}
 .hero .rk,.hero .dn,.hero .fs,.hero .bl,.hero .lp,.hero .rb,.hero .mc{animation:bob 2.4s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
 @keyframes bob{from{transform:translateY(0)}to{transform:translateY(-6px)}}
 .lbl{margin:0;font-weight:800;font-size:14px;opacity:.85}
@@ -407,6 +410,8 @@ const TH = {
     item: '<svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="22" cy="47" rx="12" ry="9" fill="currentColor" stroke="rgba(27,22,64,.35)" stroke-width="2" transform="rotate(-20 22 47)"/><rect x="30" y="9" width="5" height="38" fill="currentColor"/><path d="M33 9l18 7v11l-18-7z" fill="currentColor"/></svg>'
   }
 };
+for (const [k, t] of Object.entries(TH)) t.img = 'img/' + k + '.webp';
+const heroImg = t => `<img src="${t.img}" alt="" width="800" height="800" decoding="async">`;
 const GROUPS = [
   {label: 'Za predškolce · 2–6 godina', keys: ['svemir', 'dino', 'more', 'cirkus']},
   {label: 'Za školarce · 7–10 godina', keys: ['fudbal', 'detektiv', 'robot', 'koncert']}
@@ -703,9 +708,9 @@ const mountInvite = (el, p, mode, onTheme) => {
   let stopGame = null, last = null;
   const kid = esc(p.kid || 'Slavljenik'), age = esc(p.age || '');
   const V = {
-    cover: () => `<div class="st cover"><div class="hero">${t.hero}</div><p class="lbl">Pozivnica za rođendan</p><h2 class="big">${kid} puni ${age}!</h2><p class="tag">${esc(t.tag)}</p><button class="btn" type="button" data-go>Otvori pozivnicu</button><p class="hint">${G ? 'Prvo izazov za prave igrače, pa detalji žurke.' : 'Prvo kratka igra, pa detalji žurke.'}</p></div>`,
+    cover: () => `<div class="st cover"><div class="hero">${heroImg(t)}</div><p class="lbl">Pozivnica za rođendan</p><h2 class="big">${kid} puni ${age}!</h2><p class="tag">${esc(t.tag)}</p><button class="btn" type="button" data-go>Otvori pozivnicu</button><p class="hint">${G ? 'Prvo izazov za prave igrače, pa detalji žurke.' : 'Prvo kratka igra, pa detalji žurke.'}</p></div>`,
     game: () => `<div class="st"><p class="lbl">Igra</p><h3 class="mid">${esc(t.goal)}</h3><div class="pr"><div class="prog"><div class="fill"></div></div><b class="cnt">0/${GOAL}</b></div>${G ? G.html() : '<div class="arena" aria-label="Polje za igru. Tapni predmete."></div>'}<button class="lnk" type="button" data-skip>Preskoči igru</button></div>`,
-    info: () => `<div class="st"><div class="hero sm">${t.hero}</div><p class="lbl">Otključano!</p><h2 class="big">${kid} slavi ${age}. rođendan</h2>
+    info: () => `<div class="st"><div class="hero sm">${heroImg(t)}</div><p class="lbl">Otključano!</p><h2 class="big">${kid} slavi ${age}. rođendan</h2>
       <div class="rows">
         <div class="row">${IC.cal}<div><b>${esc(fmtDate(p.date))}</b><span>${esc(left(p.date))}</span></div></div>
         ${p.from ? `<div class="row">${IC.clock}<div><b>${esc(p.from)}${p.to ? '–' + esc(p.to) : ''}</b></div></div>` : ''}
@@ -724,7 +729,7 @@ const mountInvite = (el, p, mode, onTheme) => {
         ${mode === 'preview' ? '<p class="small">U pregledu se odgovor ne čuva.</p>' : ''}
         ${p.phone ? `<p class="small">Pitanja: ${esc(p.phone)}</p>` : ''}
       </form></div>`,
-    fin: () => `<div class="st fin"><div class="conf"></div><div class="hero">${t.hero}</div><h2 class="big">${last.status === 'ne' ? 'Šteta' : 'Hvala'}, ${esc(last.guest)}!</h2><p class="tag">${last.status === 'da' ? `Vidimo se ${esc(fmtDate(p.date))}${p.from ? ' u ' + esc(p.from) : ''}.` : last.status === 'mozda' ? 'Javite nam čim budete znali.' : `${kid} vam šalje veliki pozdrav.`}</p><button class="btn" type="button" data-again>Promeni odgovor</button></div>`
+    fin: () => `<div class="st fin"><div class="conf"></div><div class="hero">${heroImg(t)}</div><h2 class="big">${last.status === 'ne' ? 'Šteta' : 'Hvala'}, ${esc(last.guest)}!</h2><p class="tag">${last.status === 'da' ? `Vidimo se ${esc(fmtDate(p.date))}${p.from ? ' u ' + esc(p.from) : ''}.` : last.status === 'mozda' ? 'Javite nam čim budete znali.' : `${kid} vam šalje veliki pozdrav.`}</p><button class="btn" type="button" data-again>Promeni odgovor</button></div>`
   };
   const B = {
     cover: () => { el.querySelector('[data-go]').addEventListener('click', () => show('game')); },
@@ -806,7 +811,7 @@ const readForm = () => {
 const msgLeft = () => { $('#msgLeft').textContent = 'Još ' + (200 - $('#f-msg').value.length) + ' znakova'; };
 const setTheme = k => { S.theme = TH[k] ? k : 'svemir'; $$('.th').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.t === S.theme))); };
 const fillForm = p => { for (const k of F) $('#f-' + k).value = p[k] ?? ''; setTheme(p.theme); msgLeft(); };
-$('#themes').innerHTML = GROUPS.map(g => `<p class="tg">${esc(g.label)}</p><div class="themes">${g.keys.map(k => { const t = TH[k]; return `<button type="button" class="th" data-t="${k}" aria-pressed="false" style="--tb:${t.bg};--ti:${t.ink}">${t.hero}<span>${esc(t.name)}</span></button>`; }).join('')}</div>`).join('');
+$('#themes').innerHTML = GROUPS.map(g => `<p class="tg">${esc(g.label)}</p><div class="themes">${g.keys.map(k => { const t = TH[k]; return `<button type="button" class="th" data-t="${k}" aria-pressed="false" style="--tb:${t.bg};--ti:${t.ink}">${heroImg(t)}<span>${esc(t.name)}</span></button>`; }).join('')}</div>`).join('');
 let pt = null;
 const updatePreview = () => { clearTimeout(pt); pt = setTimeout(() => mountInvite($('#prev'), readForm(), 'preview'), 120); };
 $$('.th').forEach(b => b.addEventListener('click', () => { setTheme(b.dataset.t); updatePreview(); }));
@@ -894,7 +899,7 @@ const renderBoard = () => {
   const g = gLinkOf(p.slug);
   B.innerHTML = `
     <section class="bhead" style="--tb:${t.bg};--ti:${t.ink}">
-      <div class="hero">${t.hero}</div>
+      <div class="hero">${heroImg(t)}</div>
       <div>
         <p class="lbl">${esc(t.name)}</p>
         <h2>${esc(p.kid)} · ${esc(p.age)}. rođendan</h2>
