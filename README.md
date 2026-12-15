@@ -5,7 +5,11 @@ Interaktivne pozivnice za dečje rođendane. Domaćin izabere temu i upiše deta
 ## Teme
 
 - Predškolci (2–6): Svemirska žurka, Dino dolina, Morska družina, Mali cirkus
-- Školarci (7–10): Fudbalski kup, Tajna misija, Robo laboratorija, Muzička zvezda (brža igra)
+- Školarci (7–10), svaka tema ima svoju igru:
+  - Fudbalski kup: penali protiv golmana (tajming), 5 golova
+  - Tajna misija: memorija, 6 parova tragova
+  - Robo laboratorija: programiranje strelicama, 3 nivoa
+  - Muzička zvezda: ponovi melodiju (zvuk), 4 runde
 
 ## Kako radi
 

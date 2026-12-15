@@ -236,6 +236,53 @@ button:disabled{opacity:.6;cursor:wait}
 .conf{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .conf i{position:absolute;top:-16px;width:9px;height:15px;border-radius:2px;animation:cf 2.6s ease-in forwards}
 @keyframes cf{to{transform:translateY(900px) rotate(600deg)}}
+.pitch{position:relative;height:330px;border-radius:22px;overflow:hidden;background:repeating-linear-gradient(90deg,#238443 0 40px,#1d7639 40px 80px);touch-action:manipulation;flex:none;cursor:pointer}
+.pitch .box{position:absolute;left:20%;right:20%;top:18px;height:160px;border:3px solid rgba(255,255,255,.55);border-top:0}
+.pitch .spot{position:absolute;left:50%;top:248px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#fff}
+.goal{position:absolute;top:18px;left:8%;width:84%;height:112px;border:6px solid #fff;border-bottom:0;border-radius:6px 6px 0 0}
+.net{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.28) 0 2px,transparent 2px 14px),repeating-linear-gradient(90deg,rgba(255,255,255,.28) 0 2px,transparent 2px 14px);transition:background-color .2s}
+.goal.scored .net{background-color:rgba(255,210,63,.45)}
+.keeper{position:absolute;bottom:0;left:50%;width:28%;height:100%;transform:translateX(-50%)}
+.keeper svg{width:100%;height:100%;display:block;transition:transform .15s}
+.keeper.save svg{transform:scale(1.18) rotate(-6deg)}
+.aim{position:absolute;top:55%;left:50%;width:30px;height:30px;margin:-15px 0 0 -15px;border:4px solid #ff4f6d;border-radius:50%;box-shadow:0 0 0 3px #fff;pointer-events:none}
+.aim::after{content:"";position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:#ff4f6d}
+.ball{position:absolute;left:50%;top:240px;width:46px;height:46px;margin:-23px 0 0 -23px;transition:left .45s ease-out,top .45s ease-out,transform .45s ease-out;pointer-events:none}
+.ball svg{width:100%;height:100%;display:block}
+.ball.fly{transform:scale(.62) rotate(600deg)}
+.say{position:absolute;left:0;right:0;top:150px;margin:0;text-align:center;font:800 36px/1 'Baloo 2',sans-serif;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.35);pointer-events:none}
+.say2{margin:0;font-weight:800;min-height:1.5em;text-align:center}
+.memo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.card{aspect-ratio:4/5;perspective:600px;border:0;padding:0;background:none}
+.cin{position:relative;display:block;width:100%;height:100%;transition:transform .4s;transform-style:preserve-3d}
+.card.up .cin{transform:rotateY(180deg)}
+.cb,.cf{position:absolute;inset:0;border-radius:12px;display:grid;place-items:center;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.cb{background:repeating-linear-gradient(45deg,#ffd23f 0 8px,#1b1640 8px 16px);border:3px solid #ffd23f}
+.cb::after{content:"?";width:36px;height:36px;border-radius:50%;background:#23262f;color:#fff;display:grid;place-items:center;font:800 24px 'Baloo 2',sans-serif}
+.cf{background:#fff;transform:rotateY(180deg)}
+.cf svg{width:72%;height:auto}
+.card.ok .cf{background:#ffd23f;box-shadow:0 0 0 3px #fff}
+.grid5{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(5,minmax(0,1fr));width:min(100%,260px);aspect-ratio:1;margin:0 auto;background:rgba(255,255,255,.12);border-radius:14px;overflow:hidden}
+.cell{border:1px solid rgba(255,255,255,.14);display:grid;place-items:center}
+.cell.w{background:rgba(0,0,0,.22)}
+.cell svg{width:72%;height:auto}
+.bot{position:absolute;top:0;left:0;width:20%;height:20%;display:grid;place-items:center;transition:transform .32s ease-in-out}
+.bot svg{width:80%;height:auto}
+.bot.bump svg{animation:shake .25s 3}
+.bot.happy svg{animation:bob .35s 4 alternate}
+@keyframes shake{0%,100%{transform:translateX(0)}33%{transform:translateX(-4px)}66%{transform:translateX(4px)}}
+.prog5{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
+.prog5 span{aspect-ratio:1;border-radius:8px;background:rgba(255,255,255,.14);display:grid;place-items:center;font-weight:800;font-size:16px}
+.prog5 span.on{background:#fff;color:#1b1640}
+.prog5 span.cur{background:var(--ta);color:#1b1640}
+.pad{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.pad button{min-height:48px;border-radius:14px;border:0;background:#fff;color:#1b1640;font-size:24px;font-weight:800}
+.pad .del{background:rgba(255,255,255,.2);color:#fff}
+.pads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pd{aspect-ratio:1.25;border-radius:22px;border:0;font:800 24px 'Baloo 2',sans-serif;color:#1b1640;opacity:1;box-shadow:0 6px 0 rgba(0,0,0,.25);transition:transform .1s,opacity .1s,box-shadow .1s}
+.pd:disabled{opacity:.55;cursor:default}
+.p0{background:#ffd23f}.p1{background:#5cc8ff}.p2{background:#ffb3d1}.p3{background:#8be06b}
+.pd.on{opacity:1;transform:scale(1.06);box-shadow:0 0 0 6px #fff,0 0 28px #fff}
 body.g{background:var(--gbg,#2a1d6e)}
 body.g .top,body.g .foot{display:none}
 .gshell{max-width:480px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column}
@@ -337,25 +384,25 @@ const TH = {
   },
   fudbal: {
     name: 'Fudbalski kup', tag: 'Na teren, šampioni!', bg: '#1f7a3d', ink: '#ffffff', acc: '#ffd23f', fast: true,
-    goal: 'Postigni 8 golova: šutni svaku loptu', unit: 'lopta', dir: 'fall',
+    goal: 'Penali: postigni 5 golova', unit: 'lopta', dir: 'fall', game: 'penal',
     hero: '<svg viewBox="0 0 240 180" aria-hidden="true"><g fill="#268a47"><rect x="0" y="0" width="40" height="180"/><rect x="80" y="0" width="40" height="180"/><rect x="160" y="0" width="40" height="180"/></g><path d="M0 154h240" stroke="#fff" stroke-width="3" opacity=".7"/><g fill="none" stroke="#fff" stroke-width="4"><path d="M150 140V58h78v82"/></g><g stroke="#fff" stroke-width="1.5" opacity=".55"><path d="M150 74h78M150 90h78M150 106h78M150 122h78M166 58v82M182 58v82M198 58v82M214 58v82"/></g><path d="M18 78h28M12 94h30M18 110h26" stroke="#ffd23f" stroke-width="5" stroke-linecap="round"/><g class="bl"><circle cx="96" cy="94" r="30" fill="#fff" stroke="#1b1640" stroke-width="3"/><path d="M96 82l11.4 8.3-4.4 13.4H89l-4.4-13.4z" fill="#1b1640"/><path d="M96 64v18M107.4 90.3l17.1-5.6M103 103.7l10.6 14.6M89 103.7l-10.6 14.6M84.6 90.3l-17.1-5.6" stroke="#1b1640" stroke-width="3"/></g></svg>',
     item: '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27" fill="#fff" stroke="#1b1640" stroke-width="3"/><path d="M32 22l9.5 7-3.6 11.2H26.1L22.5 29z" fill="#1b1640"/><path d="M32 7v15M41.5 29l14-4.5M37.9 40.2l8.7 12M26.1 40.2l-8.7 12M22.5 29l-14-4.5" stroke="#1b1640" stroke-width="3"/></svg>'
   },
   detektiv: {
     name: 'Tajna misija', tag: 'Strogo poverljivo: ti si pozvan!', bg: '#23262f', ink: '#ffffff', acc: '#ffd23f', fast: true,
-    goal: 'Pronađi 8 tragova i reši misiju', unit: 'trag', dir: 'fall',
+    goal: 'Pronađi 6 parova tragova', unit: 'trag', dir: 'fall', game: 'memo',
     hero: '<svg viewBox="0 0 240 180" aria-hidden="true"><path d="M0 26h240" stroke="#ffd23f" stroke-width="16"/><path d="M0 26h240" stroke="#1b1640" stroke-width="16" stroke-dasharray="12 12"/><g fill="#ffd23f" opacity=".85"><ellipse cx="26" cy="154" rx="8" ry="12"/><ellipse cx="50" cy="134" rx="8" ry="12"/><ellipse cx="74" cy="154" rx="8" ry="12"/><ellipse cx="98" cy="134" rx="8" ry="12"/></g><g class="lp"><circle cx="150" cy="94" r="40" fill="rgba(255,255,255,.12)" stroke="#fff" stroke-width="10"/><path d="M179 123l34 34" stroke="#ff4f6d" stroke-width="16" stroke-linecap="round"/><g fill="none" stroke="#ffd23f" stroke-width="3.5" stroke-linecap="round"><path d="M136 88q14-16 28 0"/><path d="M130 97q20-26 40 0"/><path d="M137 104q13 12 26 0"/><path d="M144 96q6-7 12 0v6"/></g></g></svg>',
     item: '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27" fill="#ffd23f" stroke="#fff" stroke-width="2"/><g fill="none" stroke="#1b1640" stroke-width="3" stroke-linecap="round"><path d="M20 30q12-16 24 0"/><path d="M15 38q17-32 34 0"/><path d="M22 41q10 10 20 0"/><path d="M27 35q5-6 10 0v6"/></g></svg>'
   },
   robot: {
     name: 'Robo laboratorija', tag: 'Mali izumitelji, na okupu!', bg: '#3047b8', ink: '#ffffff', acc: '#ff9f1c', fast: true,
-    goal: 'Skupi 8 zupčanika da robot oživi', unit: 'zupčanik', dir: 'fall',
+    goal: 'Programiraj robota do baterije', unit: 'zupčanik', dir: 'fall', game: 'robo',
     hero: '<svg viewBox="0 0 240 180" aria-hidden="true"><circle cx="44" cy="48" r="16" fill="none" stroke="#ffd23f" stroke-width="8" stroke-dasharray="6 5"/><circle cx="44" cy="48" r="11" fill="#ffd23f"/><circle cx="44" cy="48" r="4" fill="#3047b8"/><circle cx="200" cy="132" r="20" fill="none" stroke="#5cc8ff" stroke-width="9" stroke-dasharray="7 6"/><circle cx="200" cy="132" r="14" fill="#5cc8ff"/><circle cx="200" cy="132" r="5" fill="#3047b8"/><g class="rb"><path d="M120 20v14" stroke="#fff" stroke-width="4"/><circle cx="120" cy="16" r="6" fill="#ff4f6d"/><rect x="88" y="34" width="64" height="48" rx="12" fill="#e8ecf7"/><circle cx="107" cy="56" r="9" fill="#1b1640"/><circle cx="133" cy="56" r="9" fill="#1b1640"/><circle cx="110" cy="53" r="3" fill="#5cc8ff"/><circle cx="136" cy="53" r="3" fill="#5cc8ff"/><path d="M108 72h24" stroke="#1b1640" stroke-width="4" stroke-linecap="round"/><rect x="82" y="88" width="76" height="58" rx="12" fill="#e8ecf7"/><rect x="100" y="100" width="40" height="20" rx="5" fill="#ff9f1c"/><circle cx="110" cy="132" r="5" fill="#ff4f6d"/><circle cx="130" cy="132" r="5" fill="#5cc8ff"/><path d="M82 100l-22 18M158 100l22 18" stroke="#e8ecf7" stroke-width="10" stroke-linecap="round"/><rect x="94" y="146" width="16" height="22" rx="5" fill="#c6cde6"/><rect x="130" y="146" width="16" height="22" rx="5" fill="#c6cde6"/></g></svg>',
     item: '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="21" fill="none" stroke="#ff9f1c" stroke-width="12" stroke-dasharray="8.25 8.25"/><circle cx="32" cy="32" r="17" fill="#ff9f1c"/><circle cx="32" cy="32" r="7" fill="#fff"/></svg>'
   },
   koncert: {
     name: 'Muzička zvezda', tag: 'Mikrofon je tvoj, scena je spremna', bg: '#a3155f', ink: '#ffffff', acc: '#ffd23f', fast: true,
-    goal: 'Uhvati 8 nota za veliki koncert', unit: 'nota', dir: 'rise', colors: ['#ffd23f', '#5cc8ff', '#ffffff', '#8be06b', '#ffb3d1'],
+    goal: 'Ponovi melodiju u 4 runde', unit: 'nota', dir: 'rise', game: 'melodija', colors: ['#ffd23f', '#5cc8ff', '#ffffff', '#8be06b', '#ffb3d1'],
     hero: '<svg viewBox="0 0 240 180" aria-hidden="true"><path d="M60 0L18 152h84zM180 0l-42 152h84z" fill="#fff" opacity=".12"/><path d="M0 152h240v28H0z" fill="#6e0c40"/><path d="M0 152h240" stroke="#ffd23f" stroke-width="4"/><g fill="#ffd23f"><path d="M38 52l4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z"/><path d="M206 30l3 6 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z"/></g><g class="mc"><rect x="108" y="26" width="24" height="42" rx="12" fill="#e8ecf7"/><path d="M112 38h16M112 46h16M112 54h16" stroke="#9aa3c7" stroke-width="2"/><path d="M100 58q20 30 40 0" fill="none" stroke="#e8ecf7" stroke-width="5"/><path d="M120 84v52M102 152l18-16 18 16" stroke="#e8ecf7" stroke-width="5" fill="none" stroke-linecap="round"/></g><g fill="#5cc8ff" stroke="#5cc8ff"><circle cx="62" cy="112" r="8" stroke="none"/><circle cx="84" cy="106" r="8" stroke="none"/><path d="M69 112V82l22-6v30" stroke-width="4" fill="none"/><path d="M69 84l22-6" stroke-width="7"/></g><g fill="#ffb3d1" stroke="#ffb3d1"><circle cx="174" cy="108" r="8" stroke="none"/><path d="M181 108V76q12 4 10 18" stroke-width="4" fill="none"/></g></svg>',
     item: '<svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="22" cy="47" rx="12" ry="9" fill="currentColor" stroke="rgba(27,22,64,.35)" stroke-width="2" transform="rotate(-20 22 47)"/><rect x="30" y="9" width="5" height="38" fill="currentColor"/><path d="M33 9l18 7v11l-18-7z" fill="currentColor"/></svg>'
   }
@@ -443,17 +490,221 @@ const renderMine = () => {
   $('#chips').innerHTML = a.map(x => { const t = TH[x.theme] || TH.svemir; return `<a class="chip-a" href="#a=${esc(x.token)}" style="--tb:${t.bg};--ti:${t.ink}"><b>${esc(x.kid)}, ${esc(x.age)}</b>${esc(fmtShort(x.date))}</a>`; }).join('');
 };
 
+/* ---------- mini-games for school-age themes ---------- */
+const SVG = {
+  ball: '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27" fill="#fff" stroke="#1b1640" stroke-width="3"/><path d="M32 22l9.5 7-3.6 11.2H26.1L22.5 29z" fill="#1b1640"/><path d="M32 7v15M41.5 29l14-4.5M37.9 40.2l8.7 12M26.1 40.2l-8.7 12M22.5 29l-14-4.5" stroke="#1b1640" stroke-width="3"/></svg>',
+  keeper: '<svg viewBox="0 0 60 80" aria-hidden="true"><path d="M17 31L4 17M43 31l13-14" stroke="#ff9f1c" stroke-width="8" stroke-linecap="round"/><circle cx="4" cy="16" r="6.5" fill="#fff"/><circle cx="56" cy="16" r="6.5" fill="#fff"/><path d="M23 54v20M37 54v20" stroke="#1b1640" stroke-width="8" stroke-linecap="round"/><rect x="16" y="25" width="28" height="31" rx="8" fill="#ff9f1c"/><path d="M30 31v14" stroke="#1b1640" stroke-width="4"/><circle cx="30" cy="14" r="10" fill="#ffc48a"/><path d="M20 11q10-11 20 0" fill="#3e2723"/></svg>',
+  bot: '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3v6" stroke="#fff" stroke-width="3"/><circle cx="20" cy="4" r="3" fill="#ff4f6d"/><rect x="6" y="9" width="28" height="24" rx="7" fill="#e8ecf7"/><circle cx="14" cy="20" r="4" fill="#1b1640"/><circle cx="26" cy="20" r="4" fill="#1b1640"/><circle cx="15" cy="19" r="1.4" fill="#5cc8ff"/><circle cx="27" cy="19" r="1.4" fill="#5cc8ff"/><path d="M14 28h12" stroke="#1b1640" stroke-width="3" stroke-linecap="round"/></svg>',
+  batt: '<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="10" y="8" width="20" height="28" rx="4" fill="#ffd23f" stroke="#fff" stroke-width="3"/><rect x="16" y="4" width="8" height="5" rx="1" fill="#fff"/><path d="M22 13l-6 10h5l-3 9 8-12h-5z" fill="#1b1640"/></svg>',
+  gear: '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="12" fill="none" stroke="#ff9f1c" stroke-width="8" stroke-dasharray="5.5 4"/><circle cx="20" cy="20" r="10" fill="#ff9f1c"/><circle cx="20" cy="20" r="4" fill="#1b1640"/></svg>'
+};
+const CLUE = {
+  lupa: ['lupa', '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="20" cy="20" r="11" fill="#bfefff" stroke="#1b1640" stroke-width="5"/><path d="M28 28l13 13" stroke="#ff4f6d" stroke-width="7" stroke-linecap="round"/></svg>'],
+  otisak: ['otisak prsta', '<svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="#1b1640" stroke-width="3" stroke-linecap="round"><path d="M14 22q10-14 20 0"/><path d="M10 29q14-26 28 0"/><path d="M15 31q9 9 18 0"/><path d="M20 26q4-5 8 0v5"/></g></svg>'],
+  kljuc: ['ključ', '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="15" cy="24" r="9" fill="none" stroke="#d99a00" stroke-width="5"/><path d="M24 24h19M37 24v8M43 24v6" stroke="#d99a00" stroke-width="5" stroke-linecap="round"/></svg>'],
+  sesir: ['šešir', '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 31q0-18 12-18t12 18z" fill="#6d4c41"/><path d="M12 27h24" stroke="#ff4f6d" stroke-width="4"/><path d="M5 32h38" stroke="#3e2723" stroke-width="5" stroke-linecap="round"/></svg>'],
+  stopa: ['stope', '<svg viewBox="0 0 48 48" aria-hidden="true"><g fill="#1b1640"><ellipse cx="17" cy="31" rx="6" ry="9"/><ellipse cx="31" cy="17" rx="6" ry="9"/></g></svg>'],
+  pismo: ['tajno pismo', '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="13" width="34" height="23" rx="3" fill="#fff" stroke="#1b1640" stroke-width="3"/><path d="M8 15l16 12 16-12" fill="none" stroke="#1b1640" stroke-width="3"/><circle cx="24" cy="27" r="4" fill="#ff4f6d"/></svg>']
+};
+
+const GAMES = {
+  /* Fudbal: penali. Nišan klizi duž gola, golman se pomera i brani; tajming odlučuje. */
+  penal: {
+    html: () => `<div class="pitch" aria-label="Teren. Tapni da šutneš."><div class="box"></div><div class="goal"><div class="net"></div><div class="keeper">${SVG.keeper}</div><div class="aim"></div></div><div class="spot"></div><div class="ball">${SVG.ball}</div><p class="say" aria-live="polite"></p></div><button class="btn shoot" type="button">Šutni!</button><p class="small">Šutni kad je nišan daleko od golmana. Posle svakog gola golman je brži!</p>`,
+    run: (el, done) => {
+      const pitch = el.querySelector('.pitch'), goal = el.querySelector('.goal'), keeper = el.querySelector('.keeper'), aim = el.querySelector('.aim'),
+        ball = el.querySelector('.ball'), say = el.querySelector('.say'), btn = el.querySelector('.shoot'), fill = el.querySelector('.fill'), cnt = el.querySelector('.cnt');
+      const NEED = 5, KW = .14, timers = [];
+      let goals = 0, kx = .5, kv = .4, ax = .5, shotX = .5, clock = 0, last = 0, flipAt = 0, raf = 0, flying = false, live = true;
+      cnt.textContent = '0/' + NEED;
+      const tick = ts => {
+        if (!live) return;
+        const dt = last ? Math.min(.05, (ts - last) / 1000) : 0; last = ts; clock += dt;
+        const sp = .38 + goals * .1;
+        if (flying) kv = Math.sign(shotX - kx) * sp * .6;
+        else if (clock > flipAt) { kv = (Math.random() < .5 ? -1 : 1) * sp; flipAt = clock + .45 + Math.random() * .9; }
+        kx += kv * dt;
+        if (kx < KW) { kx = KW; kv = Math.abs(kv); }
+        if (kx > 1 - KW) { kx = 1 - KW; kv = -Math.abs(kv); }
+        if (!flying) ax = .5 + .44 * Math.sin(clock * (1.7 + goals * .18));
+        keeper.style.left = (kx * 100) + '%'; aim.style.left = (ax * 100) + '%';
+        raf = requestAnimationFrame(tick);
+      };
+      const resetBall = () => { ball.style.transition = 'none'; ball.classList.remove('fly'); ball.style.left = ''; ball.style.top = ''; void ball.offsetWidth; ball.style.transition = ''; };
+      const shoot = () => {
+        if (flying || !live) return;
+        flying = true; shotX = ax; btn.disabled = true;
+        const g = goal.getBoundingClientRect(), pr = pitch.getBoundingClientRect();
+        ball.style.left = (g.left - pr.left + shotX * g.width) + 'px';
+        ball.style.top = (g.top - pr.top + g.height * .55) + 'px';
+        ball.classList.add('fly');
+        timers.push(setTimeout(() => {
+          if (!live) return;
+          const saved = Math.abs(kx - shotX) < KW + .04;
+          if (saved) { say.textContent = 'Odbrana!'; keeper.classList.add('save'); }
+          else { goals++; say.textContent = goals >= NEED ? 'Pobeda!' : 'GOOOL!'; goal.classList.add('scored'); fill.style.width = (goals / NEED * 100) + '%'; cnt.textContent = goals + '/' + NEED; }
+          timers.push(setTimeout(() => {
+            keeper.classList.remove('save'); goal.classList.remove('scored'); resetBall();
+            if (goals >= NEED) { live = false; cancelAnimationFrame(raf); done(); return; }
+            say.textContent = ''; flying = false; btn.disabled = false;
+          }, 950));
+        }, 460));
+      };
+      btn.addEventListener('click', shoot);
+      pitch.addEventListener('pointerdown', e => { e.preventDefault(); shoot(); });
+      raf = requestAnimationFrame(tick);
+      return () => { live = false; cancelAnimationFrame(raf); timers.forEach(clearTimeout); };
+    }
+  },
+
+  /* Detektiv: memorija, 6 parova tragova. */
+  memo: {
+    html: () => `<div class="memo"></div><p class="small">Okreni po dve kartice i pamti gde su tragovi. Potezi: <b class="mv">0</b></p>`,
+    run: (el, done) => {
+      const box = el.querySelector('.memo'), mv = el.querySelector('.mv'), fill = el.querySelector('.fill'), cnt = el.querySelector('.cnt');
+      const keys = Object.keys(CLUE), N = keys.length, timers = [];
+      const deck = [...keys, ...keys].map(k => ({k, r: Math.random()})).sort((a, b) => a.r - b.r).map(x => x.k);
+      box.innerHTML = deck.map((k, i) => `<button type="button" class="card" data-i="${i}" aria-label="Zatvorena kartica"><span class="cin"><span class="cb"></span><span class="cf">${CLUE[k][1]}</span></span></button>`).join('');
+      let open = [], found = 0, moves = 0, lock = false, live = true;
+      cnt.textContent = '0/' + N;
+      box.querySelectorAll('.card').forEach(c => c.addEventListener('click', () => {
+        if (!live || lock || c.classList.contains('up')) return;
+        c.classList.add('up'); c.setAttribute('aria-label', 'Trag: ' + CLUE[deck[c.dataset.i]][0]); open.push(c);
+        if (open.length < 2) return;
+        moves++; mv.textContent = moves;
+        const [a, b] = open; open = [];
+        if (deck[a.dataset.i] === deck[b.dataset.i]) {
+          a.classList.add('ok'); b.classList.add('ok'); found++;
+          fill.style.width = (found / N * 100) + '%'; cnt.textContent = found + '/' + N;
+          if (found === N) { live = false; timers.push(setTimeout(done, 1000)); }
+        } else {
+          lock = true;
+          timers.push(setTimeout(() => { [a, b].forEach(x => { x.classList.remove('up'); x.setAttribute('aria-label', 'Zatvorena kartica'); }); lock = false; }, 900));
+        }
+      }));
+      return () => { live = false; timers.forEach(clearTimeout); };
+    }
+  },
+
+  /* Robot: programiranje strelicama, 3 nivoa. */
+  robo: {
+    html: () => `<p class="small">Nivo <b class="lv">1</b> od 3. Složi strelice i pokreni robota. Zupčanici su prepreke!</p><div class="grid5"></div><div class="prog5" aria-label="Program robota"></div><div class="pad"><button type="button" data-c="U" aria-label="Gore">↑</button><button type="button" data-c="D" aria-label="Dole">↓</button><button type="button" data-c="L" aria-label="Levo">←</button><button type="button" data-c="R" aria-label="Desno">→</button><button type="button" class="del" aria-label="Obriši poslednju strelicu">⌫</button></div><button class="btn run" type="button">Pokreni robota</button><p class="say2" aria-live="polite"></p>`,
+    run: (el, done) => {
+      const LV = [
+        {s: [4, 0], t: [2, 2], w: []},
+        {s: [4, 0], t: [0, 4], w: [[1, 1], [2, 1], [1, 3], [2, 3], [4, 1]]},
+        {s: [4, 4], t: [0, 0], w: [[0, 3], [1, 0], [1, 1], [1, 3], [3, 1], [3, 2], [3, 3]]}
+      ];
+      const g = el.querySelector('.grid5'), pr = el.querySelector('.prog5'), say = el.querySelector('.say2'), runB = el.querySelector('.run'),
+        lv = el.querySelector('.lv'), fill = el.querySelector('.fill'), cnt = el.querySelector('.cnt');
+      const MAX = 10, DIR = {U: [-1, 0], D: [1, 0], L: [0, -1], R: [0, 1]}, ARR = {U: '↑', D: '↓', L: '←', R: '→'}, timers = [];
+      let L = 0, prog = [], pos = [0, 0], busy = false, live = true;
+      const wall = (r, c) => LV[L].w.some(([a, b]) => a === r && b === c);
+      const bot = () => g.querySelector('.bot');
+      const place = () => { bot().style.transform = `translate(${pos[1] * 100}%, ${pos[0] * 100}%)`; };
+      const drawProg = (cur = -1) => { pr.innerHTML = Array.from({length: MAX}, (_, i) => `<span class="${prog[i] ? 'on' : ''}${i === cur ? ' cur' : ''}">${prog[i] ? ARR[prog[i]] : ''}</span>`).join(''); };
+      const draw = () => {
+        const lvl = LV[L]; let h = '';
+        for (let r = 0; r < 5; r++) for (let c = 0; c < 5; c++) h += `<div class="cell${wall(r, c) ? ' w' : ''}">${wall(r, c) ? SVG.gear : (r === lvl.t[0] && c === lvl.t[1] ? SVG.batt : '')}</div>`;
+        g.innerHTML = h + `<div class="bot">${SVG.bot}</div>`;
+        pos = [...lvl.s]; place();
+        lv.textContent = L + 1; cnt.textContent = L + '/3'; fill.style.width = (L / 3 * 100) + '%';
+        prog = []; drawProg();
+        say.textContent = L === 0 ? 'Odvedi robota do baterije.' : 'Novi nivo! Teže je.';
+      };
+      const fail = msg => {
+        say.textContent = msg;
+        timers.push(setTimeout(() => { if (!live) return; bot().classList.remove('bump'); pos = [...LV[L].s]; place(); drawProg(); busy = false; runB.disabled = false; }, 1000));
+      };
+      el.querySelectorAll('.pad [data-c]').forEach(b => b.addEventListener('click', () => { if (busy || prog.length >= MAX) return; prog.push(b.dataset.c); drawProg(); }));
+      el.querySelector('.pad .del').addEventListener('click', () => { if (busy) return; prog.pop(); drawProg(); });
+      runB.addEventListener('click', () => {
+        if (busy) return;
+        if (!prog.length) { say.textContent = 'Prvo dodaj bar jednu strelicu.'; return; }
+        busy = true; runB.disabled = true; pos = [...LV[L].s]; place(); say.textContent = 'Robot izvršava program…';
+        let i = 0;
+        const step = () => {
+          if (!live) return;
+          drawProg(i);
+          if (i >= prog.length) {
+            if (pos[0] === LV[L].t[0] && pos[1] === LV[L].t[1]) {
+              L++; bot().classList.add('happy'); fill.style.width = (L / 3 * 100) + '%'; cnt.textContent = L + '/3';
+              say.textContent = L >= 3 ? 'Robot je napunjen. Bravo, programeru!' : 'Bravo! Robot je stigao.';
+              timers.push(setTimeout(() => { if (!live) return; busy = false; runB.disabled = false; if (L >= 3) { live = false; done(); } else draw(); }, 1200));
+            } else fail('Robot nije stigao do baterije. Popravi program.');
+            return;
+          }
+          const [dr, dc] = DIR[prog[i]], nr = pos[0] + dr, nc = pos[1] + dc;
+          if (nr < 0 || nr > 4 || nc < 0 || nc > 4 || wall(nr, nc)) { bot().classList.add('bump'); fail('Ups! Robot je udario. Popravi program.'); return; }
+          pos = [nr, nc]; place(); i++;
+          timers.push(setTimeout(step, 400));
+        };
+        timers.push(setTimeout(step, 300));
+      });
+      draw();
+      return () => { live = false; timers.forEach(clearTimeout); };
+    }
+  },
+
+  /* Koncert: ponovi melodiju, 4 runde sve duže. */
+  melodija: {
+    html: () => `<div class="pads">${['Do', 'Mi', 'Sol', 'Do'].map((n, i) => `<button type="button" class="pd p${i}" data-n="${i}" aria-label="Nota ${n}${i === 3 ? ' visoko' : ''}" disabled><span>${n}</span></button>`).join('')}</div><p class="say2" aria-live="polite">Uključi zvuk, pritisni Kreni i slušaj.</p><button class="btn go" type="button">Kreni</button>`,
+    run: (el, done) => {
+      const pads = [...el.querySelectorAll('.pd')], say = el.querySelector('.say2'), go = el.querySelector('.go'), fill = el.querySelector('.fill'), cnt = el.querySelector('.cnt');
+      const FR = [523.25, 659.25, 783.99, 1046.5], ROUNDS = [3, 4, 5, 6], timers = [];
+      let ac = null, seq = [], round = 0, idx = 0, phase = 'idle', live = true;
+      cnt.textContent = '0/' + ROUNDS.length;
+      const audio = () => { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); } catch (e) { ac = null; } return ac; };
+      const beep = (f, ms, type, vol) => {
+        const a = audio(); if (!a) return;
+        try {
+          const o = a.createOscillator(), gn = a.createGain(), t0 = a.currentTime;
+          o.type = type; o.frequency.value = f;
+          gn.gain.setValueAtTime(.0001, t0); gn.gain.exponentialRampToValueAtTime(vol, t0 + .02); gn.gain.exponentialRampToValueAtTime(.0001, t0 + ms / 1000);
+          o.connect(gn); gn.connect(a.destination); o.start(t0); o.stop(t0 + ms / 1000 + .05);
+        } catch (e) {}
+      };
+      const flash = (n, ms) => { if (!live) return; pads[n].classList.add('on'); beep(FR[n], ms, 'triangle', .3); timers.push(setTimeout(() => pads[n].classList.remove('on'), ms)); };
+      const lock = v => pads.forEach(p => { p.disabled = v; });
+      const listen = () => {
+        if (!live) return;
+        phase = 'listen'; lock(true); idx = 0; say.textContent = 'Slušaj…';
+        seq.forEach((n, i) => timers.push(setTimeout(() => flash(n, 430), 650 + i * 640)));
+        timers.push(setTimeout(() => { if (!live) return; phase = 'play'; lock(false); say.textContent = 'Tvoj red! Ponovi melodiju.'; }, 650 + seq.length * 640));
+      };
+      const nextRound = () => { while (seq.length < ROUNDS[round]) seq.push(Math.floor(Math.random() * 4)); listen(); };
+      go.addEventListener('click', () => { go.hidden = true; audio(); nextRound(); });
+      pads.forEach(p => p.addEventListener('click', () => {
+        if (phase !== 'play' || !live) return;
+        const n = Number(p.dataset.n); flash(n, 260);
+        if (n !== seq[idx]) {
+          phase = 'idle'; lock(true); beep(140, 320, 'sawtooth', .15); say.textContent = 'Ups! Slušaj još jednom.';
+          timers.push(setTimeout(listen, 1200)); return;
+        }
+        idx++;
+        if (idx < seq.length) return;
+        round++; phase = 'idle'; lock(true);
+        fill.style.width = (round / ROUNDS.length * 100) + '%'; cnt.textContent = round + '/' + ROUNDS.length;
+        if (round >= ROUNDS.length) { say.textContent = 'Bravo, prava muzička zvezda!'; live = false; timers.push(setTimeout(done, 1300)); }
+        else { say.textContent = 'Super! Sledeća melodija je duža.'; timers.push(setTimeout(nextRound, 1200)); }
+      }));
+      return () => { live = false; timers.forEach(clearTimeout); try { if (ac) ac.close(); } catch (e) {} };
+    }
+  }
+};
+
 /* ---------- the invitation ---------- */
 const mountInvite = (el, p, mode, onTheme) => {
   if (el._stop) el._stop();
   const t = TH[p.theme] || TH.svemir;
+  const G = t.game && GAMES[t.game];
   el.style.setProperty('--tb', t.bg); el.style.setProperty('--ti', t.ink); el.style.setProperty('--ta', t.acc);
   if (onTheme) onTheme(t);
   let stopGame = null, last = null;
   const kid = esc(p.kid || 'Slavljenik'), age = esc(p.age || '');
   const V = {
-    cover: () => `<div class="st cover"><div class="hero">${t.hero}</div><p class="lbl">Pozivnica za rođendan</p><h2 class="big">${kid} puni ${age}!</h2><p class="tag">${esc(t.tag)}</p><button class="btn" type="button" data-go>Otvori pozivnicu</button><p class="hint">Prvo kratka igra, pa detalji žurke.</p></div>`,
-    game: () => `<div class="st"><p class="lbl">Igra</p><h3 class="mid">${esc(t.goal)}</h3><div class="pr"><div class="prog"><div class="fill"></div></div><b class="cnt">0/${GOAL}</b></div><div class="arena" aria-label="Polje za igru. Tapni predmete."></div><button class="lnk" type="button" data-skip>Preskoči igru</button></div>`,
+    cover: () => `<div class="st cover"><div class="hero">${t.hero}</div><p class="lbl">Pozivnica za rođendan</p><h2 class="big">${kid} puni ${age}!</h2><p class="tag">${esc(t.tag)}</p><button class="btn" type="button" data-go>Otvori pozivnicu</button><p class="hint">${G ? 'Prvo izazov za prave igrače, pa detalji žurke.' : 'Prvo kratka igra, pa detalji žurke.'}</p></div>`,
+    game: () => `<div class="st"><p class="lbl">Igra</p><h3 class="mid">${esc(t.goal)}</h3><div class="pr"><div class="prog"><div class="fill"></div></div><b class="cnt">0/${GOAL}</b></div>${G ? G.html() : '<div class="arena" aria-label="Polje za igru. Tapni predmete."></div>'}<button class="lnk" type="button" data-skip>Preskoči igru</button></div>`,
     info: () => `<div class="st"><div class="hero sm">${t.hero}</div><p class="lbl">Otključano!</p><h2 class="big">${kid} slavi ${age}. rođendan</h2>
       <div class="rows">
         <div class="row">${IC.cal}<div><b>${esc(fmtDate(p.date))}</b><span>${esc(left(p.date))}</span></div></div>
@@ -478,6 +729,7 @@ const mountInvite = (el, p, mode, onTheme) => {
   const B = {
     cover: () => { el.querySelector('[data-go]').addEventListener('click', () => show('game')); },
     game: () => {
+      if (G) { stopGame = G.run(el, () => show('info')); el.querySelector('[data-skip]').addEventListener('click', () => show('info')); return; }
       const ar = el.querySelector('.arena'), fill = el.querySelector('.fill'), cnt = el.querySelector('.cnt');
       let got = 0, live = true, iv = null;
       const stop = () => { live = false; clearInterval(iv); };
