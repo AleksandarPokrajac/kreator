@@ -132,7 +132,6 @@ button:disabled{opacity:.6;cursor:wait}
         <div class="fl w"><label for="f-msg">Poruka gostima</label><textarea id="f-msg" rows="3" maxlength="200"></textarea><small id="msgLeft"></small></div>
         <div class="fl"><label for="f-deadline">Potvrda do</label><input id="f-deadline" type="date"></div>
         <div class="fl"><label for="f-phone">Telefon roditelja</label><input id="f-phone" type="tel" maxlength="30"></div>
-        <div class="fl"><label for="f-inv">Broj pozvane dece</label><input id="f-inv" type="number" min="0" max="200" inputmode="numeric"></div>
       </div>
       <p class="formerr" id="formErr" role="alert" hidden></p>
       <div class="acts" id="formActs">
@@ -309,7 +308,7 @@ body.g .top,body.g .foot{display:none}
 .bhead p{margin:6px 0 0;font-size:17px}
 .bhead .acts .b{border-color:currentColor;color:inherit}
 .bhead .acts .b.main{background:#fff;border-color:#fff;color:#1b1640}
-.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 @media(max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .tile{background:var(--card);border-radius:20px;padding:14px 16px}
 .tile b{display:block;font:800 clamp(36px,6vw,52px)/1 'Baloo 2',sans-serif}
@@ -465,7 +464,7 @@ const sample = () => {
   const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + 21);
   while (d.getDay() !== 6) d.setDate(d.getDate() + 1);
   const dl = new Date(d); dl.setDate(dl.getDate() - 6);
-  return {theme: 'svemir', kid: 'Luka', age: 6, date: iso(d), from: '17:00', to: '19:30', place: 'Igraonica Zvezdica', addr: 'Bulevar oslobođenja 10, Novi Sad', msg: 'Dođi da zajedno poletimo među zvezde! Biće torte, igara i jedno veliko iznenađenje.', deadline: iso(dl), phone: '064 123 4567', inv: 15};
+  return {theme: 'svemir', kid: 'Luka', age: 6, date: iso(d), from: '17:00', to: '19:30', place: 'Igraonica Zvezdica', addr: 'Bulevar oslobođenja 10, Novi Sad', msg: 'Dođi da zajedno poletimo među zvezde! Biće torte, igara i jedno veliko iznenađenje.', deadline: iso(dl), phone: '064 123 4567'};
 };
 
 /* ---------- ui helpers ---------- */
@@ -797,12 +796,11 @@ const mountInvite = (el, p, mode, onTheme) => {
 
 /* ---------- builder ---------- */
 const S = {theme: 'svemir', editTok: null, editSlug: null, view: null, boardTok: null, boardTimer: null, data: null};
-const F = ['kid', 'age', 'date', 'from', 'to', 'place', 'addr', 'msg', 'deadline', 'phone', 'inv'];
+const F = ['kid', 'age', 'date', 'from', 'to', 'place', 'addr', 'msg', 'deadline', 'phone'];
 const readForm = () => {
   const o = {theme: S.theme};
   for (const k of F) o[k] = $('#f-' + k).value.trim();
   o.age = Math.max(1, Math.min(18, parseInt(o.age, 10) || 1));
-  o.inv = Math.max(0, Math.min(200, parseInt(o.inv, 10) || 0));
   return o;
 };
 const msgLeft = () => { $('#msgLeft').textContent = 'Još ' + (200 - $('#f-msg').value.length) + ' znakova'; };
@@ -890,8 +888,7 @@ const renderBoard = () => {
   const t = TH[p.theme] || TH.svemir;
   const yes = list.filter(r => r.status === 'da'), may = list.filter(r => r.status === 'mozda'), no = list.filter(r => r.status === 'ne');
   const adults = yes.reduce((s, r) => s + (Number(r.adults) || 0), 0);
-  const wait = Math.max(0, (Number(p.inv) || 0) - list.length);
-  const tot = Math.max(1, yes.length + may.length + no.length + wait);
+  const tot = Math.max(1, yes.length + may.length + no.length);
   const seg = (n, c, l) => n ? `<div class="${c}" style="width:${(n / tot * 100).toFixed(2)}%" title="${l}: ${n}">${n / tot > .12 ? l + ' ' + n : n}</div>` : '';
   const lab = {da: 'Dolazi', mozda: 'Možda', ne: 'Ne dolazi'}, cls = {da: 's-da', mozda: 's-mo', ne: 's-ne'};
   const g = gLinkOf(p.slug);
@@ -916,9 +913,8 @@ const renderBoard = () => {
       <div class="tile"><b class="c-da">${adults}</b><span>odraslih u pratnji</span></div>
       <div class="tile"><b class="c-mo">${may.length}</b><span>možda</span></div>
       <div class="tile"><b class="c-ne">${no.length}</b><span>ne dolazi</span></div>
-      <div class="tile"><b class="c-ce">${wait}</b><span>čeka odgovor</span></div>
     </div>
-    <div class="bar" role="img" aria-label="Dolazi ${yes.length}, možda ${may.length}, ne dolazi ${no.length}, čeka ${wait}">${seg(yes.length, 's-da', 'Dolazi')}${seg(may.length, 's-mo', 'Možda')}${seg(no.length, 's-ne', 'Ne')}${seg(wait, 's-ce', 'Čeka')}</div>
+    <div class="bar" role="img" aria-label="Dolazi ${yes.length}, možda ${may.length}, ne dolazi ${no.length}">${seg(yes.length, 's-da', 'Dolazi')}${seg(may.length, 's-mo', 'Možda')}${seg(no.length, 's-ne', 'Ne')}</div>
     <section class="bsec">
       <h3>Odgovori (${list.length})</h3>
       ${list.length ? `<ul class="resp">${list.map((r, i) => {
