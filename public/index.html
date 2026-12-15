@@ -296,8 +296,7 @@ body.g .top,body.g .foot{display:none}
 
 <script>
 {
-const API = 'https://gizvnatgvwquddfdmsit.supabase.co/rest/v1/rpc/';
-const KEY = 'sb_publishable_-ygPMOcE07Oq5_4koqweGg_xsFaVLiD';
+const API = '/api/';
 const BASE = location.origin + location.pathname;
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
@@ -349,7 +348,7 @@ const msgOf = e => ERR[e && e.message] || 'Veza nije uspela. Proveri internet i 
 const rpc = async (fn, body) => {
   const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 15000);
   try {
-    const r = await fetch(API + fn, {method: 'POST', headers: {apikey: KEY, 'Content-Type': 'application/json'}, body: JSON.stringify(body), signal: ctl.signal});
+    const r = await fetch(API + fn, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body), signal: ctl.signal});
     const j = await r.json().catch(() => null);
     if (!r.ok) throw new Error((j && j.message) || 'http');
     return j;
