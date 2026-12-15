@@ -17,6 +17,7 @@
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#141226);--ink:light-dark(#1b1640,#f4f2ff);--mut:light-dark(#5d5878,#b9b4d6);--card:light-dark(#f5f3ff,#1f1c38);--line:light-dark(#e2ddf6,#34305a);--sun:light-dark(#ffd23f,#f0bd1a);--coral:#ff4f6d;--sky:#2f9bff;--deep:#1b1640}
 *{box-sizing:border-box;min-width:0}
+html{touch-action:manipulation}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:'Baloo 2',Nunito,sans-serif;line-height:1.05;margin:0}
 button,input,textarea,select{font:inherit;color:inherit}
@@ -253,15 +254,15 @@ button:disabled{opacity:.6;cursor:wait}
 .say{position:absolute;left:0;right:0;top:150px;margin:0;text-align:center;font:800 36px/1 'Baloo 2',sans-serif;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.35);pointer-events:none}
 .say2{margin:0;font-weight:800;min-height:1.5em;text-align:center}
 .memo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.card{aspect-ratio:4/5;perspective:600px;border:0;padding:0;background:none}
-.cin{position:relative;display:block;width:100%;height:100%;transition:transform .4s;transform-style:preserve-3d}
-.card.up .cin{transform:rotateY(180deg)}
-.cb,.cf{position:absolute;inset:0;border-radius:12px;display:grid;place-items:center;backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.cb{background:repeating-linear-gradient(45deg,#ffd23f 0 8px,#1b1640 8px 16px);border:3px solid #ffd23f}
-.cb::after{content:"?";width:36px;height:36px;border-radius:50%;background:#23262f;color:#fff;display:grid;place-items:center;font:800 24px 'Baloo 2',sans-serif}
-.cf{background:#fff;transform:rotateY(180deg)}
-.cf svg{width:72%;height:auto}
-.card.ok .cf{background:#ffd23f;box-shadow:0 0 0 3px #fff}
+.mcard{aspect-ratio:4/5;perspective:600px;border:0;padding:0;background:none;touch-action:manipulation}
+.mcin{position:relative;display:block;width:100%;height:100%;transition:transform .4s;transform-style:preserve-3d}
+.mcard.up .mcin{transform:rotateY(180deg)}
+.mcb,.mcf{position:absolute;inset:0;border-radius:12px;display:grid;place-items:center;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.mcb{background:repeating-linear-gradient(45deg,#ffd23f 0 8px,#1b1640 8px 16px);border:3px solid #ffd23f}
+.mcb::after{content:"?";width:36px;height:36px;border-radius:50%;background:#23262f;color:#fff;display:grid;place-items:center;font:800 24px 'Baloo 2',sans-serif}
+.mcf{background:#fff;transform:rotateY(180deg)}
+.mcf svg{width:72%;height:auto}
+.mcard.ok .mcf{background:#ffd23f;box-shadow:0 0 0 3px #fff}
 .grid5{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(5,minmax(0,1fr));width:min(100%,260px);aspect-ratio:1;margin:0 auto;background:rgba(255,255,255,.12);border-radius:14px;overflow:hidden}
 .cell{border:1px solid rgba(255,255,255,.14);display:grid;place-items:center}
 .cell.w{background:rgba(0,0,0,.22)}
@@ -564,10 +565,10 @@ const GAMES = {
       const box = el.querySelector('.memo'), mv = el.querySelector('.mv'), fill = el.querySelector('.fill'), cnt = el.querySelector('.cnt');
       const keys = Object.keys(CLUE), N = keys.length, timers = [];
       const deck = [...keys, ...keys].map(k => ({k, r: Math.random()})).sort((a, b) => a.r - b.r).map(x => x.k);
-      box.innerHTML = deck.map((k, i) => `<button type="button" class="card" data-i="${i}" aria-label="Zatvorena kartica"><span class="cin"><span class="cb"></span><span class="cf">${CLUE[k][1]}</span></span></button>`).join('');
+      box.innerHTML = deck.map((k, i) => `<button type="button" class="mcard" data-i="${i}" aria-label="Zatvorena kartica"><span class="mcin"><span class="mcb"></span><span class="mcf">${CLUE[k][1]}</span></span></button>`).join('');
       let open = [], found = 0, moves = 0, lock = false, live = true;
       cnt.textContent = '0/' + N;
-      box.querySelectorAll('.card').forEach(c => c.addEventListener('click', () => {
+      box.querySelectorAll('.mcard').forEach(c => c.addEventListener('click', () => {
         if (!live || lock || c.classList.contains('up')) return;
         c.classList.add('up'); c.setAttribute('aria-label', 'Trag: ' + CLUE[deck[c.dataset.i]][0]); open.push(c);
         if (open.length < 2) return;
