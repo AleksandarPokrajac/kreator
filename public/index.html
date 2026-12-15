@@ -114,7 +114,7 @@ button:disabled{opacity:.6;cursor:wait}
   <section class="band" id="napravi"><div class="wrap">
     <h1>Pozivnice za dečji rođendan koje se igraju</h1>
     <ol class="steps" aria-label="Kako da napraviš pozivnicu"><li>Izaberi temu</li><li>Upiši detalje</li><li>Pošalji link na Viber ili WhatsApp</li></ol>
-    <p>Osam tema za decu od 2 do 10 godina. Gosti odigraju kratku igru, otključaju pozivnicu i potvrde dolazak. Ti sve odgovore vidiš na jednoj tabli.</p>
+    <p>Teme za decu od 3 do 10 godina. Gosti u pozivnici odigraju kratku igru, otključaju pozivnicu i potvrde dolazak.</p>
   </div></section>
   <div class="wrap grid">
     <section class="card" aria-labelledby="h-f">
@@ -415,7 +415,7 @@ const heroImg = t => `<img src="${t.img}" data-k="${t.key}" alt="" width="800" h
 /* if an illustration fails to load, fall back to the drawn version */
 document.addEventListener('error', e => { const i = e.target; if (i && i.tagName === 'IMG' && i.dataset.k && TH[i.dataset.k]) { const d = document.createElement('div'); d.innerHTML = TH[i.dataset.k].hero; if (d.firstElementChild) i.replaceWith(d.firstElementChild); } }, true);
 const GROUPS = [
-  {label: 'Za predškolce · 2–6 godina', keys: ['svemir', 'dino', 'more', 'cirkus']},
+  {label: 'Za predškolce · 3–6 godina', keys: ['svemir', 'dino', 'more', 'cirkus']},
   {label: 'Za školarce · 7–10 godina', keys: ['fudbal', 'detektiv', 'robot', 'koncert']}
 ];
 
