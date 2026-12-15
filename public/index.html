@@ -58,6 +58,7 @@ button:disabled{opacity:.6;cursor:wait}
     <nav aria-label="Glavna navigacija">
       <a href="./#napravi">Napravi</a>
       <a href="./#moje" id="navMine" hidden>Moje pozivnice</a>
+      <a href="./#saradnja">Saradnja</a>
       <a href="./#privatnost">Privatnost</a>
     </nav>
   </div>
@@ -180,6 +181,77 @@ button:disabled{opacity:.6;cursor:wait}
   <section class="wrap sec" id="moje" hidden>
     <h2>Moje pozivnice</h2>
     <div class="chips" id="chips"></div>
+  </section>
+  <style>
+  .partner{background:var(--deep);color:#fff;padding:52px 0 60px;margin-bottom:40px}
+  .partner .kick{margin:0 0 8px;color:#ffd23f;font-weight:800}
+  .partner h2{font-size:clamp(30px,5vw,48px);max-width:18ch;margin-bottom:18px}
+  .story{max-width:68ch;display:grid;gap:12px;font-size:17px}
+  .story p{margin:0}
+  .story .lead{font:800 clamp(19px,2.6vw,22px)/1.35 Nunito,sans-serif;color:#ffd23f}
+  .partner h3{font-size:clamp(24px,3.5vw,32px);margin:44px 0 8px}
+  .partner .sub{margin:0 0 16px;color:#d9d4ee;max-width:60ch}
+  .who3,.how3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  @media(max-width:760px){.who3,.how3{grid-template-columns:minmax(0,1fr)}}
+  .who3 article,.how3 li{background:#2a2456;border-radius:20px;padding:18px}
+  .who3 h4{margin:0 0 6px;font:800 21px/1.1 'Baloo 2',sans-serif;color:#ffd23f}
+  .who3 p{margin:0;color:#e6e2ff}
+  .how3{list-style:none;margin:0;padding:0;counter-reset:h}
+  .how3 li{display:grid;gap:4px;align-content:start}
+  .how3 li::before{counter-increment:h;content:counter(h);width:34px;height:34px;border-radius:50%;background:var(--coral);color:#fff;display:grid;place-items:center;font-weight:800;margin-bottom:6px}
+  .how3 b{font-size:18px}
+  .how3 span{color:#e6e2ff}
+  .pform{margin-top:40px;max-width:860px;color:var(--ink)}
+  .pform .flds{grid-template-columns:repeat(2,minmax(0,1fr))}
+  @media(max-width:420px){.pform .flds{grid-template-columns:minmax(0,1fr)}}
+  .partner .pform h3{margin:0 0 6px;color:var(--ink)}
+  .pform .psub{margin:0 0 16px;color:var(--mut)}
+  .fl select{width:100%;min-height:48px;border:2px solid var(--line);border-radius:14px;padding:10px 14px;background:var(--bg);font-size:16px}
+  .pnote{font-size:14px;color:var(--mut);margin:12px 0 0}
+  .pdone{margin:10px 0 0;font-weight:700}
+  .pdone a{color:inherit}
+  </style>
+  <section class="partner" id="saradnja" aria-labelledby="h-par">
+    <div class="wrap">
+      <p class="kick">Za igraonice i organizatore rođendana</p>
+      <h2 id="h-par">Rođendan počinje pre rođendana</h2>
+      <div class="story">
+        <p>Subota je, igraonica je puna balona, a roditelj slavljenika i dalje prebrojava ko dolazi, kroz tri Viber grupe i desetine poruka.</p>
+        <p>Sa Kreatorom priča ide drugačije. Uz zakazan rođendan roditelj dobija pozivnicu koja se igra. Gosti je otvore na telefonu, pređu kratku igru, otključaju pozivnicu i potvrde dolazak. Roditelj slavljenika na jednom mestu vidi ko dolazi, a tvoja adresa i vreme su u svakoj pozivnici.</p>
+        <p class="lead">Imaš igraonicu, organizuješ proslave ili praviš nešto za dečje rođendane? Ponudi roditeljima pozivnicu koja se igra.</p>
+      </div>
+      <h3>Za koga je saradnja</h3>
+      <p class="sub">Za svakoga ko je deo dečjeg rođendana i želi da roditeljima ponudi nešto više.</p>
+      <div class="who3">
+        <article><h4>Igraonice</h4><p>Uz zakazan rođendan roditelj dobija pozivnicu sa adresom i vremenom tvoje igraonice. Ti dobijaš tačan broj dece pre nego što žurka počne.</p></article>
+        <article><h4>Organizatori i animatori</h4><p>Pozivnica postaje deo tvog paketa, od prvog poziva do dana proslave.</p></article>
+        <article><h4>Ostali partneri</h4><p>Poslastičarnice, fotografi, prodavnice za proslave. Ako radiš sa roditeljima male dece, javi nam se.</p></article>
+      </div>
+      <h3>Kako počinjemo</h3>
+      <ol class="how3">
+        <li><b>Pošalješ prijavu</b><span>Kroz formu ispod. Napiši ko si, gde radiš i koliko rođendana imaš mesečno.</span></li>
+        <li><b>Dogovorimo uslove</b><span>Javljamo ti se emailom ili telefonom i zajedno biramo način koji ti odgovara.</span></li>
+        <li><b>Roditelji dobijaju pozivnicu</b><span>Šalju je gostima i prate potvrde dolaska.</span></li>
+      </ol>
+      <form class="card pform" id="pform" novalidate aria-labelledby="h-pf">
+        <h3 id="h-pf">Prijava za saradnju</h3>
+        <p class="psub">Popuni polja i prijava se otvara kao gotova poruka u WhatsApp-u.</p>
+        <div class="flds">
+          <div class="fl"><label for="p-name">Ime i prezime</label><input id="p-name" autocomplete="name" maxlength="60"></div>
+          <div class="fl"><label for="p-biz">Naziv igraonice ili firme</label><input id="p-biz" autocomplete="organization" maxlength="80"></div>
+          <div class="fl"><label for="p-type">Čime se baviš</label><select id="p-type"><option>Igraonica</option><option>Organizator / animator</option><option>Poslastičarnica</option><option>Fotograf</option><option>Prodavnica za proslave</option><option>Nešto drugo</option></select></div>
+          <div class="fl"><label for="p-city">Grad</label><input id="p-city" autocomplete="address-level2" maxlength="40"></div>
+          <div class="fl"><label for="p-count">Rođendana mesečno</label><select id="p-count"><option>do 5</option><option>5 do 15</option><option>15 do 30</option><option>više od 30</option></select></div>
+          <div class="fl"><label for="p-phone">Telefon</label><input id="p-phone" type="tel" autocomplete="tel" maxlength="30"></div>
+          <div class="fl w"><label for="p-email">Email (nije obavezno)</label><input id="p-email" type="email" autocomplete="email" maxlength="80"></div>
+          <div class="fl w"><label for="p-msg">Poruka (nije obavezno)</label><textarea id="p-msg" rows="3" maxlength="400"></textarea></div>
+        </div>
+        <p class="formerr" id="pErr" role="alert" hidden></p>
+        <div class="acts"><button class="b main" type="submit">Pošalji prijavu na WhatsApp</button></div>
+        <p class="pdone" id="pDone" hidden>WhatsApp se nije otvorio? <a id="pLink" href="#" target="_blank" rel="noopener">Otvori poruku ovde</a>.</p>
+        <p class="pnote">Ti samo pošalješ poruku iz svog WhatsApp-a, a na sajtu ništa ne čuvamo. Možeš i direktno: +381 69 777 868.</p>
+      </form>
+    </div>
   </section>
   <section class="wrap sec" id="privatnost">
     <div class="priv">
@@ -873,6 +945,26 @@ const enterHome = () => {
   $('#done').hidden = true; $('#formActs').hidden = false;
   renderMine(); updatePreview();
 };
+
+/* ---------- partner application → WhatsApp ---------- */
+const WA_PARTNER = '38169777868';
+$('#pform').addEventListener('submit', e => {
+  e.preventDefault();
+  const v = id => $('#' + id).value.trim();
+  const need = [['p-name', 'Upiši ime i prezime.'], ['p-biz', 'Upiši naziv igraonice ili firme.'], ['p-city', 'Upiši grad.'], ['p-phone', 'Upiši broj telefona.']];
+  need.forEach(([id]) => $('#' + id).removeAttribute('aria-invalid'));
+  for (const [id, m] of need) {
+    if (!v(id)) { $('#' + id).setAttribute('aria-invalid', 'true'); $('#' + id).focus(); $('#pErr').textContent = m; $('#pErr').hidden = false; return; }
+  }
+  $('#pErr').hidden = true;
+  const lines = ['Prijava za saradnju: Kreator', '', 'Ime: ' + v('p-name'), 'Naziv: ' + v('p-biz'), 'Delatnost: ' + v('p-type'), 'Grad: ' + v('p-city'), 'Rođendana mesečno: ' + v('p-count'), 'Telefon: ' + v('p-phone')];
+  if (v('p-email')) lines.push('Email: ' + v('p-email'));
+  if (v('p-msg')) lines.push('', 'Poruka: ' + v('p-msg'));
+  const url = 'https://wa.me/' + WA_PARTNER + '?text=' + encodeURIComponent(lines.join('\n'));
+  $('#pLink').href = url; $('#pDone').hidden = false;
+  const w = window.open(url, '_blank');
+  if (w) { try { w.opener = null; } catch (x) {} } else location.href = url;
+});
 
 /* ---------- guest ---------- */
 const enterGuest = async slug => {
